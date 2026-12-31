@@ -5,7 +5,6 @@ import dev.lopyluna.slag.content.items.modular.ModularItem;
 import dev.lopyluna.slag.register.AllTags;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,11 +12,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.fluids.FluidType;
+
+import java.util.Set;
 
 import static dev.lopyluna.slag.SlagEmbers.MOD_ID;
 
@@ -26,8 +27,11 @@ import static dev.lopyluna.slag.SlagEmbers.MOD_ID;
 public class ServerEvents {
 
     @SubscribeEvent
-    public static void onServerStarting(ServerStartingEvent event) {
-        setupFluids(event.getServer());
+    public static void onTagsUpdated(TagsUpdatedEvent event) {
+        if (event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
+        var types = new ObjectOpenHashSet<FluidType>();
+        event.getRegistryAccess().registryOrThrow(Registries.FLUID).getTag(AllTags.HOT_FLUIDS).ifPresent(tag -> tag.forEach(h -> types.add(h.value().getFluidType())));
+        hotTypes = types;
     }
 
     @SubscribeEvent
@@ -37,22 +41,18 @@ public class ServerEvents {
 
     @SubscribeEvent
     public static void onLevelUnload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof Level level) MultiQueue.unload(level);
+        if (event.getLevel() instanceof Level level && !level.isClientSide) MultiQueue.unload(level);
     }
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof Entity entity && entity.isInFluidType((type, height) -> HOT_TYPES.contains(type))) {
+        if (event.getEntity() instanceof Entity entity && entity.isInFluidType((type, height) -> hotTypes.contains(type))) {
             entity.lavaHurt();
             entity.fallDistance *= entity.getFluidFallDistanceModifier(NeoForgeMod.LAVA_TYPE.value());
         }
     }
 
-    private static final ObjectOpenHashSet<FluidType> HOT_TYPES = new ObjectOpenHashSet<>();
-    public static void setupFluids(MinecraftServer server) {
-        HOT_TYPES.clear();
-        server.registryAccess().registryOrThrow(Registries.FLUID).getTag(AllTags.HOT_FLUIDS).ifPresent(tag -> tag.forEach(h -> HOT_TYPES.add(h.value().getFluidType())));
-    }
+    private static volatile Set<FluidType> hotTypes = Set.of();
 
     @SubscribeEvent
     public static void onTakeItem(GrindstoneEvent.OnTakeItem event) {

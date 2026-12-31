@@ -32,6 +32,7 @@ import java.util.List;
 
 public abstract class CastingBE extends SmartBlockEntity {
     public static final int RESULT = 0;
+    public static final int CAST = 1;
     private static final int SYNC_RATE = 8;
 
     public final CastingInventory itemInventory;
@@ -79,8 +80,8 @@ public abstract class CastingBE extends SmartBlockEntity {
 
     protected void onCast() {}
 
-    protected void store(ItemStack stack) {
-        if (itemInventory.getItem(RESULT).isEmpty()) itemInventory.setItem(RESULT, stack);
+    protected void store(ItemStack stack, int slot, boolean pop) {
+        if (!pop && itemInventory.getItem(slot).isEmpty()) itemInventory.setItem(slot, stack);
         else if (level != null) Block.popResourceFromFace(level, worldPosition, Direction.UP, stack);
     }
 
@@ -116,17 +117,17 @@ public abstract class CastingBE extends SmartBlockEntity {
         coolingProgress = 0;
         var capacity = handler.capacity();
         var item = handler.item();
-        var placed = itemInventory.getItem(RESULT);
+        var placed = itemInventory.getItem(CAST);
         var result = handler.result().copy();
         if (item != null && item.imprint()) {
             var type = AllUtils.castType(placed);
             if (type != null) result.set(AllDataComponents.CAST_TYPE, type);
         }
         var leftover = item == null ? ItemStack.EMPTY : item.leftover(placed);
-        itemInventory.setItem(RESULT, ItemStack.EMPTY);
+        if (item != null) itemInventory.setItem(CAST, ItemStack.EMPTY);
         onCast();
-        store(result);
-        if (!leftover.isEmpty()) store(leftover);
+        if (item != null && !leftover.isEmpty()) store(leftover, CAST, item.popCast());
+        store(result, RESULT, item != null && item.popResult());
         tankInventory.drain(capacity, IFluidHandler.FluidAction.EXECUTE);
         level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1F);
     }
@@ -224,6 +225,8 @@ public abstract class CastingBE extends SmartBlockEntity {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.put("TankContent", tankInventory.writeToNBT(registries, new CompoundTag()));
+        var fluid = tankInventory.getFluid();
+        tag.putInt("Luminosity", fluid.getFluidType().getLightLevel(fluid));
         itemInventory.save(tag, registries);
         if (!clientPacket) return;
 

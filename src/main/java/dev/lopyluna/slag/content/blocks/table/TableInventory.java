@@ -13,13 +13,21 @@ import java.util.Collections;
 
 public class TableInventory extends CastingInventory {
     public TableInventory(TableBE be) {
-        super(be, 2, 1, false);
+        super(be, 3, 1, false);
     }
 
     @Override
     public void load(CompoundTag tag, HolderLookup.Provider registries) {
         super.load(tag, registries);
-        if (stacks.get(CastingBE.RESULT).getItem() instanceof DynamicMoldItem) Collections.swap(stacks, CastingBE.RESULT, TableBE.MOLD);
+        if (tag.getBoolean("CastSlot")) return;
+        if (stacks.get(CastingBE.CAST).getItem() instanceof DynamicMoldItem) Collections.swap(stacks, CastingBE.CAST, TableBE.MOLD);
+        if (isItemValid(TableBE.MOLD, stacks.get(CastingBE.RESULT)) && stacks.get(TableBE.MOLD).isEmpty()) Collections.swap(stacks, CastingBE.RESULT, TableBE.MOLD);
+    }
+
+    @Override
+    public void save(CompoundTag tag, HolderLookup.Provider registries) {
+        super.save(tag, registries);
+        tag.putBoolean("CastSlot", true);
     }
 
     @Override

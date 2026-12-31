@@ -17,6 +17,7 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -25,11 +26,15 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public class TableBE extends CastingBE {
-    public static final int MOLD = 1;
+    public static final int MOLD = 2;
     public static final float COOLING_RATE = 0.25f;
-    private static final Map<Fluid, Map<TagKey<Item>, TableCastingRecipe>> handlers = new IdentityHashMap<>();
-    private static final List<TableCastingRecipe> itemHandlers = new ArrayList<>();
-    private static Collection<RecipeHolder<?>> handlerSource;
+    private static final Handlers SERVER = new Handlers(), CLIENT = new Handlers();
+
+    private static final class Handlers {
+        private final Map<Fluid, Map<TagKey<Item>, TableCastingRecipe>> fluids = new IdentityHashMap<>();
+        private final List<TableCastingRecipe> items = new ArrayList<>();
+        private @Nullable Collection<RecipeHolder<?>> source;
+    }
 
     public ItemStack moldBase = ItemStack.EMPTY;
     public ItemStack moldCutout = ItemStack.EMPTY;
@@ -50,19 +55,21 @@ public class TableBE extends CastingBE {
     @Override
     protected @Nullable Handler findHandler(Fluid fluid) {
         if (level == null) return null;
-        refreshHandlers();
+        var cache = handlers(level);
         var cast = itemInventory.getItem(MOLD).get(AllDataComponents.CAST_TYPE);
-        var placed = itemInventory.getItem(RESULT);
+        var placed = itemInventory.getItem(CAST);
+        var full = !itemInventory.getItem(RESULT).isEmpty();
         if (!placed.isEmpty()) {
-            for (var recipe : itemHandlers) {
+            for (var recipe : cache.items) {
                 var castItem = recipe.getCastItem();
-                if (castItem == null || !FluidInput.test(recipe.getInput(), fluid) || !castItem.matches(placed)) continue;
+                if (castItem == null || (full && !castItem.popResult()) || !FluidInput.test(recipe.getInput(), fluid) || !castItem.matches(placed)) continue;
                 if (!Objects.equals(recipe.getCastType(), cast)) continue;
                 return handler(recipe.getInput().amount(), recipe.getDuration(), recipe.getSpeed(), recipe.getResult(), castItem);
             }
             return null;
         }
-        var casts = handlers.get(fluid);
+        if (full) return null;
+        var casts = cache.fluids.get(fluid);
         var recipe = casts == null ? null : casts.get(cast);
         if (recipe == null || recipe.getOutput().isEmpty()) return null;
         return handler(recipe.getInput().amount(), recipe.getDuration(), recipe.getSpeed(), recipe.getResult(), null);
@@ -71,36 +78,36 @@ public class TableBE extends CastingBE {
     @Override
     public boolean isCastItem(ItemStack stack) {
         if (level == null || stack.isEmpty()) return false;
-        refreshHandlers();
-        for (var recipe : itemHandlers) {
+        for (var recipe : handlers(level).items) {
             var castItem = recipe.getCastItem();
             if (castItem != null && castItem.matches(stack)) return true;
         }
         return false;
     }
 
-    private void refreshHandlers() {
-        if (level == null) return;
+    private static Handlers handlers(Level level) {
+        var cache = level.isClientSide ? CLIENT : SERVER;
         var manager = level.getRecipeManager();
-        if (manager.getRecipes() == handlerSource) return;
-        handlerSource = manager.getRecipes();
-        handlers.clear();
-        itemHandlers.clear();
+        if (manager.getRecipes() == cache.source) return cache;
+        cache.source = manager.getRecipes();
+        cache.fluids.clear();
+        cache.items.clear();
         for (var holder : manager.getAllRecipesFor(AllRecipes.TABLE_CASTING.get())) {
             var recipe = holder.value();
-            if (recipe.getCastItem() != null) itemHandlers.add(recipe);
+            if (recipe.getCastItem() != null) cache.items.add(recipe);
             else for (var fluid : recipe.getInput().getFluids()) {
-                var casts = handlers.computeIfAbsent(fluid.getFluid(), f -> new HashMap<>());
+                var casts = cache.fluids.computeIfAbsent(fluid.getFluid(), f -> new HashMap<>());
                 var known = casts.get(recipe.getCastType());
                 if (FluidInput.narrower(recipe.getInput(), known == null ? null : known.getInput())) casts.put(recipe.getCastType(), recipe);
             }
         }
+        return cache;
     }
 
     @Override
-    protected void store(ItemStack stack) {
-        if (stack.getItem() instanceof DynamicMoldItem && stack.has(AllDataComponents.CAST_TYPE) && itemInventory.getItem(MOLD).isEmpty()) itemInventory.setItem(MOLD, stack);
-        else super.store(stack);
+    protected void store(ItemStack stack, int slot, boolean pop) {
+        if (!pop && slot == RESULT && stack.getItem() instanceof DynamicMoldItem && stack.has(AllDataComponents.CAST_TYPE) && itemInventory.getItem(MOLD).isEmpty()) itemInventory.setItem(MOLD, stack);
+        else super.store(stack, slot, pop);
     }
 
     @Override

@@ -1,0 +1,12 @@
+{
+  "block": {
+    "blocks": [
+      "#slag:heated_fluids"
+    ]
+  },
+  "temperature": 30,
+  "range": 7,
+  "max_effect": 200,
+  "logarithmic": true,
+  "units": "f"
+}

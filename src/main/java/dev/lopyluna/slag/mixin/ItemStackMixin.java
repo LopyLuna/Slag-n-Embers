@@ -56,9 +56,10 @@ public abstract class ItemStackMixin {
     // ItemStack#getTags()
     @Inject(method = "getTags()Ljava/util/stream/Stream;", at = @At("RETURN"), cancellable = true)
     public void getTags(CallbackInfoReturnable<Stream<TagKey<Item>>> cir) {
-        var tags = new ArrayList<>(cir.getReturnValue().toList());
         var self = (ItemStack)(Object)this;
         var item = self.getItem();
+        if (!(item instanceof ModularItem) && !(item instanceof IDynamicPart)) return;
+        var tags = new ArrayList<>(cir.getReturnValue().toList());
         if (item instanceof ModularItem tool) tags.addAll(AllUtils.getTags(tool, self));
         if (item instanceof IDynamicPart part) tags.addAll(AllUtils.getTags(part, self));
         tags.addAll(Traits.of(self).itemTags);

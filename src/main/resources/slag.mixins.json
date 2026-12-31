@@ -16,7 +16,11 @@
     "RecipeManagerMixin",
     "ReloadableServerResourcesMixin",
     "SmithingMenuMixin",
-    "SmithingTransformRecipeAccessor"
+    "SmithingTransformRecipeAccessor",
+    "compat.GemSocketsMixin",
+    "compat.SocketMountComponentMixin",
+    "compat.SpellContainerHelperMixin",
+    "compat.UpgradeUtilsMixin"
   ],
   "client": [
     "BlockEntityRenderDispatcherMixin",

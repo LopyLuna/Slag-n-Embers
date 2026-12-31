@@ -19,6 +19,7 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -103,7 +104,7 @@ public class AllLangs {
     }
 
     public static void modularParts(List<Component> tooltip, List<ItemStack> toolParts) {
-        var shift = Screen.hasShiftDown();
+        var shift = FMLEnvironment.dist.isClient() && Screen.hasShiftDown();
         trHoldKeyTooltip(tooltip, shift, "shift", "parts", null, null, false, null);
         if (shift) {
             tooltip.add(Component.literal(" ").append(tr("modular_parts")).append(":").withStyle(ChatFormatting.GRAY));
@@ -116,18 +117,19 @@ public class AllLangs {
     }
 
     public static void modularToolStats(List<Component> tooltip, DataDynamicParts parts, ItemStack stack, IModularItem modular) {
-        var ctrl = Screen.hasControlDown();
+        var ctrl = FMLEnvironment.dist.isClient() && Screen.hasControlDown();
         var sharp = modular.getSharp(stack);
         var dura = modular.getDura(stack);
         var attackSpeed = modular.getAttackSpeed(stack);
         var speed = modular.getSpeed(stack);
         var tier = modular.getTier(stack);
         var ench = Math.round(modular.getEnch(stack));
+        var tool = Traits.of(stack).tool;
         trHoldKeyTooltip(tooltip, ctrl, "ctrl", "stats",
                 ChatFormatting.GRAY, "modular_stats", false, ChatFormatting.BLUE,
-                stat("modular_damage", sharp, format(1 + sharp)),
+                tool ? pair("modular_damage", format(1 + sharp)) : stat("modular_damage", sharp, format(1 + sharp)),
                 stat("modular_durability", dura, durability(stack, modular, dura)),
-                stat("modular_attack_speed", attackSpeed, format(4 - attackSpeed)),
+                tool ? pair("modular_attack_speed", format(4 - attackSpeed)) : stat("modular_attack_speed", attackSpeed, format(4 - attackSpeed)),
                 stat("modular_mine_speed", speed, format(speed)),
                 stat("modular_tier", tier, format(tier)),
                 stat("modular_enchantability", ench, "" + ench)
@@ -135,7 +137,7 @@ public class AllLangs {
         modularTraits(tooltip, ctrl, modular, stack);
     }
     public static void modularArmorStats(List<Component> tooltip, DataDynamicParts parts, ItemStack stack, IModularItem modular) {
-        var ctrl = Screen.hasControlDown();
+        var ctrl = FMLEnvironment.dist.isClient() && Screen.hasControlDown();
         var defense = Math.round(modular.getDefense(stack));
         var dura = modular.getDura(stack);
         var kbRes = modular.getKbRes(stack);
@@ -157,6 +159,7 @@ public class AllLangs {
     private static String partName(String id) {
         return switch (id) {
             case "plate" -> "Armor Plate";
+            case "sword_blade" -> "Blade";
             case "helmet" -> "Head Piece";
             case "chestplate" -> "Chest Piece";
             case "leggings" -> "Leg Piece";

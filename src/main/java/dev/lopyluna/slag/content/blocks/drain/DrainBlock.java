@@ -70,7 +70,7 @@ public class DrainBlock extends SmartBlock<DrainBE> {
             stack.shrink(1);
             var newStack = itemHandler.getContainer();
 
-            drained.getFluid().getPickupSound().ifPresent(s -> level.playSound(player, player.getX(), player.getY(), player.getZ(), s, SoundSource.BLOCKS, 1.0F, 1.0F));
+            drained.getFluid().getPickupSound().ifPresent(s -> level.playSound(null, player.getX(), player.getY(), player.getZ(), s, SoundSource.BLOCKS, 1.0F, 1.0F));
             if (stack.isEmpty()) player.setItemInHand(hand, newStack);
             else if (!player.getInventory().add(newStack)) player.drop(newStack, false);
 

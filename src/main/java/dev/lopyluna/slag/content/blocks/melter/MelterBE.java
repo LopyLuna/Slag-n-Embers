@@ -236,6 +236,7 @@ public class MelterBE extends SmartBlockEntity implements MenuProvider {
             meltingProgress = 0;
             stack.shrink(1);
             for (var fluid : toFill) tank.fill(fluid, IFluidHandler.FluidAction.EXECUTE);
+            itemInventory.setChanged();
             return true;
         }
         notMelting();
@@ -394,12 +395,6 @@ public class MelterBE extends SmartBlockEntity implements MenuProvider {
     public void invalidate() {
         if (itemInventory != null || fluidCapability != null) invalidateCapabilities();
         super.invalidate();
-    }
-
-    @Override
-    public void setChanged() {
-        super.setChanged();
-        itemInventory.setChanged();
     }
 
     public void sendDataImmediately() {

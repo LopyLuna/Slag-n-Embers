@@ -104,6 +104,22 @@ dependencies {
     implementation("maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-neoforge")
     implementation("maven.modrinth:jade:15.10.6+neoforge")
 
+    //test mods
+    localRuntime("maven.modrinth:irons-spells-n-spellbooks:1.21.1-3.16.5")
+    localRuntime("maven.modrinth:irons-lib:1.21.1-2.5.1")
+    localRuntime("maven.modrinth:geckolib:k7D9pAsm")
+
+    localRuntime("maven.modrinth:spell-engine:1.10.9+1.21.1-neoforge")
+    localRuntime("maven.modrinth:spell-power:1.6.0+1.21.1-neoforge")
+    localRuntime("maven.modrinth:jewelry:2.5.2+1.21.1-neoforge")
+    localRuntime("maven.modrinth:ranged-weapon-api:3.0.0+1.21.1-neoforge")
+    localRuntime("maven.modrinth:structure-pool-api:1.2.1+1.21.1-neoforge")
+    localRuntime("maven.modrinth:playeranimator:2.0.4+1.21.1-forge")
+    localRuntime("maven.modrinth:cloth-config:15.0.166+neoforge")
+
+    localRuntime("maven.modrinth:cold-sweat:2.4.5")
+    localRuntime("maven.modrinth:emi:1.1.24+1.21.1+neoforge")
+
 
     //compats
     compileOnly("com.simibubi.create:create-1.21.1:6.0.10-280:slim") { transitive = false }

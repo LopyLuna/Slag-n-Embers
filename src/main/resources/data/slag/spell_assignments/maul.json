@@ -1,0 +1,9 @@
+{
+  "access": "MAGIC",
+  "access_param": "",
+  "pool": "",
+  "max_spell_count": 0,
+  "spell_ids": [
+    "rpg_series:ground_slam"
+  ]
+}

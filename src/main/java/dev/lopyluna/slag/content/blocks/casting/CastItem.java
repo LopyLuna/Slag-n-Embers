@@ -12,31 +12,36 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import javax.annotation.Nonnull;
 
-public record CastItem(Ingredient input, Mode mode, ItemStack replacement, int damage, boolean imprint, boolean fireproof) {
+public record CastItem(Ingredient input, Mode mode, ItemStack replacement, int damage, boolean imprint, boolean fireproof, boolean popCast, boolean popResult) {
     public static final Codec<CastItem> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Ingredient.CODEC.fieldOf("ingredient").forGetter(CastItem::input),
             Mode.CODEC.optionalFieldOf("mode", Mode.CONSUME).forGetter(CastItem::mode),
             ItemStack.OPTIONAL_CODEC.optionalFieldOf("replacement", ItemStack.EMPTY).forGetter(CastItem::replacement),
             Codec.INT.optionalFieldOf("damage", 0).forGetter(CastItem::damage),
             Codec.BOOL.optionalFieldOf("imprint", false).forGetter(CastItem::imprint),
-            Codec.BOOL.optionalFieldOf("keep_fireproof", false).forGetter(CastItem::fireproof)
+            Codec.BOOL.optionalFieldOf("keep_fireproof", false).forGetter(CastItem::fireproof),
+            Codec.BOOL.optionalFieldOf("pop_cast", false).forGetter(CastItem::popCast),
+            Codec.BOOL.optionalFieldOf("pop_result", false).forGetter(CastItem::popResult)
     ).apply(instance, CastItem::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, CastItem> STREAM_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, CastItem::input,
-            Mode.STREAM_CODEC, CastItem::mode,
-            ItemStack.OPTIONAL_STREAM_CODEC, CastItem::replacement,
-            ByteBufCodecs.VAR_INT, CastItem::damage,
-            ByteBufCodecs.BOOL, CastItem::imprint,
-            ByteBufCodecs.BOOL, CastItem::fireproof,
-            CastItem::new);
+    public static final StreamCodec<RegistryFriendlyByteBuf, CastItem> STREAM_CODEC = StreamCodec.of((buf, item) -> {
+        Ingredient.CONTENTS_STREAM_CODEC.encode(buf, item.input);
+        Mode.STREAM_CODEC.encode(buf, item.mode);
+        ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, item.replacement);
+        buf.writeVarInt(item.damage);
+        buf.writeBoolean(item.imprint);
+        buf.writeBoolean(item.fireproof);
+        buf.writeBoolean(item.popCast);
+        buf.writeBoolean(item.popResult);
+    }, buf -> new CastItem(Ingredient.CONTENTS_STREAM_CODEC.decode(buf), Mode.STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf),
+            buf.readVarInt(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean()));
 
     public static CastItem of(Ingredient input, Mode mode) {
-        return new CastItem(input, mode, ItemStack.EMPTY, 0, false, false);
+        return new CastItem(input, mode, ItemStack.EMPTY, 0, false, false, false, false);
     }
 
     public static CastItem imprint(Ingredient input) {
-        return new CastItem(input, Mode.CONSUME, ItemStack.EMPTY, 0, true, true);
+        return new CastItem(input, Mode.CONSUME, ItemStack.EMPTY, 0, true, true, false, false);
     }
 
     public Component describe() {

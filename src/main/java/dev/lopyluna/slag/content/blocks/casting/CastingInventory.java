@@ -11,12 +11,17 @@ public class CastingInventory extends DirtyInventory<CastingBE> {
 
     @Override
     public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
-        return slot == CastingBE.RESULT && be.isCastItem(stack);
+        return slot == CastingBE.CAST && be.isCastItem(stack);
     }
 
     @Override
     public @Nonnull ItemStack extractItem(int slot, int amount, boolean simulate) {
-        return be.coolingProgress > 0 ? ItemStack.EMPTY : super.extractItem(slot, amount, simulate);
+        return slot == CastingBE.CAST || be.coolingProgress > 0 ? ItemStack.EMPTY : super.extractItem(slot, amount, simulate);
+    }
+
+    @Override
+    public int getSlotLimit(int slot) {
+        return slot == CastingBE.CAST ? 1 : super.getSlotLimit(slot);
     }
 
     @Override

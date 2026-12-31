@@ -82,9 +82,9 @@ public class TableBlock extends SmartBlock<TableBE> {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         var inventory = be.itemInventory;
-        var slot = inventory.getItem(CastingBE.RESULT).isEmpty() ? TableBE.MOLD : CastingBE.RESULT;
+        var slot = !inventory.getItem(CastingBE.RESULT).isEmpty() ? CastingBE.RESULT : !inventory.getItem(CastingBE.CAST).isEmpty() ? CastingBE.CAST : TableBE.MOLD;
         var stack = inventory.getItem(slot);
-        if (stack.isEmpty() || (slot == TableBE.MOLD && !tank.isEmpty())) return InteractionResult.PASS;
+        if (stack.isEmpty() || (slot != CastingBE.RESULT && !tank.isEmpty())) return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemHandlerHelper.giveItemToPlayer(player, stack.copy());
             inventory.setItem(slot, ItemStack.EMPTY);
@@ -97,9 +97,8 @@ public class TableBlock extends SmartBlock<TableBE> {
         var pass = ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof TableBE be)) return pass;
         var inventory = be.itemInventory;
-        var slot = inventory.isItemValid(TableBE.MOLD, stack) ? TableBE.MOLD : CastingBE.RESULT;
+        var slot = inventory.isItemValid(TableBE.MOLD, stack) ? TableBE.MOLD : CastingBE.CAST;
         if (!inventory.isItemValid(slot, stack) || !inventory.getItem(slot).isEmpty()) return pass;
-        if (slot == CastingBE.RESULT && !be.tankInventory.isEmpty()) return pass;
         if (!level.isClientSide) {
             inventory.insertItem(slot, stack.copyWithCount(1), false);
             stack.shrink(1);

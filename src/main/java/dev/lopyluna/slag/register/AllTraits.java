@@ -70,13 +70,13 @@ public class AllTraits {
             .effect(FlagEffect.DISABLE_SHIELD));
 
     public static final TraitType HEAD_SLOT = register(new TraitType.Builder("head_slot").hidden()
-            .effect(new EquipmentSlotEffect(EquipmentSlot.HEAD)));
+            .effects(new EquipmentSlotEffect(EquipmentSlot.HEAD), ItemTagsEffect.of(AllTags.ORB_UPGRADEABLE)));
     public static final TraitType CHEST_SLOT = register(new TraitType.Builder("chest_slot").hidden()
-            .effect(new EquipmentSlotEffect(EquipmentSlot.CHEST)));
+            .effects(new EquipmentSlotEffect(EquipmentSlot.CHEST), ItemTagsEffect.of(AllTags.ORB_UPGRADEABLE)));
     public static final TraitType LEGS_SLOT = register(new TraitType.Builder("legs_slot").hidden()
-            .effect(new EquipmentSlotEffect(EquipmentSlot.LEGS)));
+            .effects(new EquipmentSlotEffect(EquipmentSlot.LEGS), ItemTagsEffect.of(AllTags.ORB_UPGRADEABLE)));
     public static final TraitType FEET_SLOT = register(new TraitType.Builder("feet_slot").hidden()
-            .effect(new EquipmentSlotEffect(EquipmentSlot.FEET)));
+            .effects(new EquipmentSlotEffect(EquipmentSlot.FEET), ItemTagsEffect.of(AllTags.ORB_UPGRADEABLE)));
 
     public static final TraitType FIRE_RESISTANT = register(new TraitType.Builder("fire_resistant").color(0x613E37)
             .effects(new ComponentsEffect(DataComponentPatch.builder().set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE).build()), new DamageImmunityEffect(DamageTypeTags.IS_FIRE)));

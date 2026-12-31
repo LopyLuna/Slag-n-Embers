@@ -470,7 +470,7 @@ public class FluidMultiBlockEntity extends SmartBlockEntity implements IMultiBlo
             widthX = Math.max(1, compound.getInt("WidthX"));
             widthZ = Math.max(1, compound.getInt("WidthZ"));
             height = Math.max(1, compound.getInt("Height"));
-            tankInventory.setCapacity(capacityOf(getTotalSize()));
+            tankInventory.setCapacity(clientPacket && compound.contains("Capacity") ? compound.getInt("Capacity") : capacityOf(getTotalSize()));
 
             tankInventory.readFromNBT(registries, compound.getCompound("TankContent"));
             if (tankInventory.getSpace() < 0) tankInventory.drain(-tankInventory.getSpace(), IFluidHandler.FluidAction.EXECUTE);
@@ -486,7 +486,6 @@ public class FluidMultiBlockEntity extends SmartBlockEntity implements IMultiBlo
         if (wasController != isController || (isController && (prevWX != widthX || prevWZ != widthZ || prevHeight != height))) {
             if (level != null) level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 16);
             if (wasController != isController && level != null && level.getChunkAt(worldPosition) instanceof ChunkBlockEntities chunk) chunk.slag$touch();
-            if (isController) tankInventory.setCapacity(capacityOf(getTotalSize()));
             invalidateRenderBoundingBox();
         }
         if (isController) {
@@ -520,6 +519,7 @@ public class FluidMultiBlockEntity extends SmartBlockEntity implements IMultiBlo
         super.write(compound, registries, clientPacket);
 
         if (!clientPacket) return;
+        if (isController) compound.putInt("Capacity", tankInventory.getCapacity());
         if (forceFluidLevelUpdate) compound.putBoolean("ForceFluidLevel", true);
         if (queuedSync) compound.putBoolean("LazySync", true);
         forceFluidLevelUpdate = false;

@@ -1,0 +1,18 @@
+{
+  "block": {
+    "blocks": [
+      "slag:crucible"
+    ],
+    "state": {
+      "light": {
+        "min": 1,
+        "max": 15
+      }
+    }
+  },
+  "temperature": 25,
+  "range": 7,
+  "max_effect": 100,
+  "logarithmic": true,
+  "units": "f"
+}

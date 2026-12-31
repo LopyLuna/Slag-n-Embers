@@ -64,11 +64,13 @@ public class BasinBlock extends SmartBlock<BasinBE> {
             if (!level.isClientSide) tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        var stack = be.itemInventory.getItem(CastingBE.RESULT);
-        if (stack.isEmpty()) return InteractionResult.PASS;
+        var inventory = be.itemInventory;
+        var slot = inventory.getItem(CastingBE.RESULT).isEmpty() ? CastingBE.CAST : CastingBE.RESULT;
+        var stack = inventory.getItem(slot);
+        if (stack.isEmpty() || (slot == CastingBE.CAST && !tank.isEmpty())) return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemHandlerHelper.giveItemToPlayer(player, stack.copy());
-            be.itemInventory.setItem(CastingBE.RESULT, ItemStack.EMPTY);
+            inventory.setItem(slot, ItemStack.EMPTY);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -102,9 +104,9 @@ public class BasinBlock extends SmartBlock<BasinBE> {
 
     private ItemInteractionResult placeCastItem(ItemStack held, Level level, BasinBE be) {
         var inventory = be.itemInventory;
-        if (!inventory.getItem(CastingBE.RESULT).isEmpty() || !be.tankInventory.isEmpty() || !inventory.isItemValid(CastingBE.RESULT, held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!inventory.getItem(CastingBE.CAST).isEmpty() || !inventory.isItemValid(CastingBE.CAST, held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
-            inventory.insertItem(CastingBE.RESULT, held.copyWithCount(1), false);
+            inventory.insertItem(CastingBE.CAST, held.copyWithCount(1), false);
             held.shrink(1);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);

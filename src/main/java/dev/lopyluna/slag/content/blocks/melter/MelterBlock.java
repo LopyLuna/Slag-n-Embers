@@ -66,13 +66,13 @@ public class MelterBlock extends SmartBlock<MelterBE> {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (level.isClientSide) return;
         if (entity instanceof ItemEntity itemEntity) {
             var stack = itemEntity.getItem();
             if (stack.isEmpty()) return;
             var cap = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN);
             if (cap == null) return;
             var remainder = ItemHandlerHelper.insertItemStacked(cap, stack, false);
-           // System.out.println("Tried insert: in= " + stack + " out= " + remainder);
 
             if (remainder.getCount() == stack.getCount()) return;
 

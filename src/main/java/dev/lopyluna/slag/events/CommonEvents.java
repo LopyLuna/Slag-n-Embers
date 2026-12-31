@@ -1,6 +1,5 @@
 package dev.lopyluna.slag.events;
 
-import dev.lopyluna.slag.content.blocks.SimpleBE;
 import dev.lopyluna.slag.content.blocks.casting.CastingBE;
 import dev.lopyluna.slag.content.blocks.melter.MelterBE;
 import dev.lopyluna.slag.content.blocks.multiblock.FluidMultiBlockEntity;
@@ -16,7 +15,6 @@ public class CommonEvents {
 
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        for (var be : SimpleBE.regCap) be.registerCapabilities(event);
         FluidMultiBlockEntity.registerCapabilities(event);
         CastingBE.registerCapabilities(event, AllBETypes.BASIN.get());
         MelterBE.registerCapabilities(event);

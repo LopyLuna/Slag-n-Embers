@@ -15,6 +15,7 @@ public class MelterInventory extends DirtyInventory<MelterBE> {
 
     @Override
     public void setChanged() {
+        be.setChanged();
         be.sendDataImmediately();
     }
 

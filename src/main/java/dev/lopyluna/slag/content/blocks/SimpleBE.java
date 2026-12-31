@@ -11,23 +11,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
 
 @SuppressWarnings("unused")
 public abstract class SimpleBE extends BlockEntity {
-    public static List<SimpleBE> regCap = new ArrayList<>();
     private int maxTicker = 5;
     private int ticker = 0;
     public SimpleBE(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
-        regCap.add(this);
-    }
-
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {
     }
 
     public void onRemoved(Level level, BlockPos pos, BlockState state) {

@@ -343,7 +343,10 @@ public class CrucibleTank extends FluidTank {
         boolean changed = false;
 
         fluids.removeIf(FluidStack::isEmpty);
-        if (fluids.isEmpty()) return false;
+        if (fluids.isEmpty()) {
+            fluids.add(FluidStack.EMPTY);
+            return false;
+        }
 
         var manager = level.getRecipeManager();
         var source = manager.getRecipes();
@@ -354,12 +357,10 @@ public class CrucibleTank extends FluidTank {
         var recipes = alloyRecipes;
         if (recipes.isEmpty()) return false;
 
-        alloyBudget = Math.min(alloyBudget + maxCraftsPerCall, maxCraftsPerCall * 2f);
-        while (true) {
-            AlloyingRecipe r = findCraftable(recipes, heat);
-            if (r == null) break;
-
-            var cost = (r.duration > 0 ? r.duration : 1f) / (heat.speed(r.temperature, r.heatType, r.strict) * Math.max(0.01f, r.speed));
+        var r = findCraftable(recipes, heat);
+        alloyBudget = Math.clamp(r == null ? 0f : cost(r, heat), maxCraftsPerCall * 2f, alloyBudget + maxCraftsPerCall);
+        for (; r != null; r = findCraftable(recipes, heat)) {
+            var cost = cost(r, heat);
             if (alloyBudget < cost) break;
 
             FluidStack out = r.getOutput();
@@ -379,6 +380,10 @@ public class CrucibleTank extends FluidTank {
         if (fluids.isEmpty()) fluids.add(FluidStack.EMPTY);
         recount();
         return changed;
+    }
+
+    private static float cost(AlloyingRecipe r, Heat heat) {
+        return (r.duration > 0 ? r.duration : 1f) / (heat.speed(r.temperature, r.heatType, r.strict) * Math.max(0.01f, r.speed));
     }
 
     private AlloyingRecipe findCraftable(List<AlloyingRecipe> recipes, Heat heat) {

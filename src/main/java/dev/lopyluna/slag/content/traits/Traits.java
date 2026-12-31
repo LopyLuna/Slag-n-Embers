@@ -102,7 +102,8 @@ public class Traits {
         var attributes = ItemAttributeModifiers.builder();
         for (var entry : merged.entrySet()) {
             var key = entry.getKey();
-            if (entry.getValue() != 0) attributes.add(key.attribute, new AttributeModifier(key.id, entry.getValue(), key.operation), key.slot);
+            var base = tool && (key.id.equals(Item.BASE_ATTACK_DAMAGE_ID) || key.id.equals(Item.BASE_ATTACK_SPEED_ID));
+            if (base || entry.getValue() != 0) attributes.add(key.attribute, new AttributeModifier(key.id, entry.getValue() + 0.0, key.operation), key.slot);
         }
         this.attributes = attributes.build();
     }

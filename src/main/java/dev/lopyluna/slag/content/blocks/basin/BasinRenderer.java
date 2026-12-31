@@ -7,6 +7,7 @@ import dev.lopyluna.slag.content.blocks.casting.CastingRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 
 @SuppressWarnings("unused")
 public class BasinRenderer extends CastingRenderer<BasinBE> {
@@ -23,6 +24,11 @@ public class BasinRenderer extends CastingRenderer<BasinBE> {
             stack = be.preview;
             alpha = coolingAlpha(be);
         }
+        renderItem(be.itemInventory.getItem(CastingBE.CAST), 1f, ms, buffer, light, overlay);
+        renderItem(stack, alpha, ms, buffer, light, overlay);
+    }
+
+    private void renderItem(ItemStack stack, float alpha, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         if (stack.isEmpty()) return;
 
         ms.pushPose();

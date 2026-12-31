@@ -39,7 +39,7 @@ public abstract class SmithingMenuMixin extends ItemCombinerMenu {
     @Inject(method = "createResult", at = @At("HEAD"))
     private void modular(CallbackInfo ci) {
         var stack = this.inputSlots.getItem(SmithingMenu.TEMPLATE_SLOT);
-        if (!(this.player instanceof ServerPlayer serverPlayer) || !ModularSmithingMenu.isTemplate(stack)) return;
+        if (!(this.player instanceof ServerPlayer serverPlayer) || !ModularSmithingMenu.isTemplate(stack) || this.access.evaluate((level, pos) -> pos).isEmpty()) return;
         var template = stack.copy();
         this.inputSlots.setItem(SmithingMenu.TEMPLATE_SLOT, ItemStack.EMPTY);
         this.access.execute((level, pos) -> serverPlayer.serverLevel().getServer().execute(() ->

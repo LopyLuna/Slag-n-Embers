@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 
 @SuppressWarnings("unused")
 public class TableRenderer extends CastingRenderer<TableBE> {
@@ -23,7 +24,7 @@ public class TableRenderer extends CastingRenderer<TableBE> {
         var state = be.getBlockState();
         var facing = state.hasProperty(TableBlock.FACING) ? state.getValue(TableBlock.FACING) : Direction.NORTH;
         var angle = AngleHelper.horizontalAngle(facing.getAxis() == Direction.Axis.Z ? facing.getOpposite() : facing);
-        renderResultItem(be, angle, ms, buffer, light, overlay);
+        renderItems(be, angle, ms, buffer, light, overlay);
         renderMoldItem(be, angle, ms, buffer, light, overlay);
     }
 
@@ -51,17 +52,23 @@ public class TableRenderer extends CastingRenderer<TableBE> {
         ms.popPose();
     }
 
-    public void renderResultItem(TableBE be, float angle, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+    public void renderItems(TableBE be, float angle, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+        var cast = be.itemInventory.getItem(CastingBE.CAST);
         var stack = be.itemInventory.getItem(CastingBE.RESULT);
         var alpha = 1f;
         if (stack.isEmpty()) {
             stack = be.preview;
             alpha = coolingAlpha(be);
         }
+        renderItem(cast, 0.672f, 1f, angle, ms, buffer, light, overlay);
+        renderItem(stack, cast.isEmpty() ? 0.672f : 0.722f, alpha, angle, ms, buffer, light, overlay);
+    }
+
+    public void renderItem(ItemStack stack, float y, float alpha, float angle, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         if (stack.isEmpty()) return;
 
         ms.pushPose();
-        ms.translate(0.5f, 0.672f, 0.5f);
+        ms.translate(0.5f, y, 0.5f);
         ms.mulPose(Axis.XP.rotationDegrees(90));
         ms.mulPose(Axis.ZP.rotationDegrees(angle));
         ms.scale(12.1f/16f, 12f/16f, 12.1f/16f);

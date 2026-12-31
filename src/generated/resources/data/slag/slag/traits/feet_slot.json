@@ -3,6 +3,12 @@
     {
       "type": "slag:equipment_slot",
       "slot": "feet"
+    },
+    {
+      "type": "slag:item_tags",
+      "tags": [
+        "irons_spellbooks:upgrade_whitelist"
+      ]
     }
   ],
   "hidden": true,
