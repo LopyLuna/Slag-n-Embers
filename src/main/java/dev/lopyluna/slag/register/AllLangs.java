@@ -113,6 +113,7 @@ public class AllLangs {
     }
 
     private static String durability(ItemStack stack, IModularItem modular, float dura) {
+        if (modular.getTraits(stack).unbreakable) return "∞";
         return modular instanceof Item item && stack.isDamageableItem() ? (item.getMaxDamage(stack) - item.getDamage(stack)) + " / " + item.getMaxDamage(stack) : format(dura);
     }
 
@@ -265,6 +266,8 @@ public class AllLangs {
         REG.addLang("tooltip", SlagEmbers.loc("grits.one"), "%s Grit");
         REG.addLang("tooltip", SlagEmbers.loc("balls"), "%s Balls");
         REG.addLang("tooltip", SlagEmbers.loc("balls.one"), "%s Ball");
+        REG.addLang("tooltip", SlagEmbers.loc("rods"), "%s Rods");
+        REG.addLang("tooltip", SlagEmbers.loc("rods.one"), "%s Rod");
         REG.addLang("tooltip", SlagEmbers.loc("buckets"), "%s Buckets");
         REG.addLang("tooltip", SlagEmbers.loc("buckets.one"), "%s Bucket");
         REG.addLang("tooltip", SlagEmbers.loc("mb"), "%s mB");

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/iridium" },
+    { "tag": "c:storage_blocks/iridium" }
+  ],
+  "ores": true
+}

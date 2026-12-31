@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/pulsating_alloy" },
+    { "tag": "c:storage_blocks/pulsating_alloy" }
+  ]
+}

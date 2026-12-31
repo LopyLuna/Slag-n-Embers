@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/uranium" },
+    { "tag": "c:storage_blocks/uranium" }
+  ],
+  "ores": true
+}

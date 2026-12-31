@@ -1,9 +1,9 @@
 package dev.lopyluna.slag.content.blocks.casting;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.lopyluna.slag.client.FluidRenderHelper;
 import dev.lopyluna.slag.client.SolidBufferSource;
 import dev.lopyluna.slag.content.blocks.multiblock.renderer.SafeBlockEntityRenderer;
-import net.createmod.catnip.platform.NeoForgeCatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -39,7 +39,7 @@ public abstract class CastingRenderer<T extends CastingBE> extends SafeBlockEnti
 
         ms.pushPose();
         ms.translate(0, clampedLevel - totalHeight, 0);
-        NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluidStack, HULL_WIDTH, yMin, HULL_WIDTH, max, yMax, max, new SolidBufferSource(buffer).getBuffer(RenderType.SOLID), ms, light, false, true);
+        FluidRenderHelper.renderFluidBox(fluidStack, HULL_WIDTH, yMin, HULL_WIDTH, max, yMax, max, new SolidBufferSource(buffer).getBuffer(RenderType.SOLID), ms, light, false, true);
         ms.popPose();
     }
 }

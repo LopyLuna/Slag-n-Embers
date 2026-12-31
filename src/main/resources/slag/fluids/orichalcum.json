@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/orichalcum" },
+    { "tag": "c:storage_blocks/orichalcum" }
+  ],
+  "ores": true
+}

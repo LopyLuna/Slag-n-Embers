@@ -71,6 +71,7 @@ repositories {
     maven { url = "https://maven.blamejared.com" }
     maven { url = "https://modmaven.dev" }
     maven { url = "https://api.modrinth.com/maven" }
+    maven { url = "https://cursemaven.com" }
     maven { url = "https://mvn.devos.one/snapshots" }
     maven { url = "https://dl.cloudsmith.io/public/novamachina-mods/release/maven/" }
     maven { url = "https://maven.createmod.net" }
@@ -105,20 +106,86 @@ dependencies {
     implementation("maven.modrinth:jade:15.10.6+neoforge")
 
     //test mods
-    localRuntime("maven.modrinth:irons-spells-n-spellbooks:1.21.1-3.16.5")
-    localRuntime("maven.modrinth:irons-lib:1.21.1-2.5.1")
-    localRuntime("maven.modrinth:geckolib:k7D9pAsm")
+    //localRuntime("maven.modrinth:irons-spells-n-spellbooks:1.21.1-3.16.5")
+    //localRuntime("maven.modrinth:irons-lib:1.21.1-2.5.1")
+    //localRuntime("maven.modrinth:geckolib:k7D9pAsm")
 
-    localRuntime("maven.modrinth:spell-engine:1.10.9+1.21.1-neoforge")
-    localRuntime("maven.modrinth:spell-power:1.6.0+1.21.1-neoforge")
-    localRuntime("maven.modrinth:jewelry:2.5.2+1.21.1-neoforge")
-    localRuntime("maven.modrinth:ranged-weapon-api:3.0.0+1.21.1-neoforge")
-    localRuntime("maven.modrinth:structure-pool-api:1.2.1+1.21.1-neoforge")
-    localRuntime("maven.modrinth:playeranimator:2.0.4+1.21.1-forge")
-    localRuntime("maven.modrinth:cloth-config:15.0.166+neoforge")
+    //localRuntime("maven.modrinth:spell-engine:1.10.9+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:spell-power:1.6.0+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:jewelry:2.5.2+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:ranged-weapon-api:3.0.0+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:structure-pool-api:1.2.1+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:playeranimator:2.0.4+1.21.1-forge")
+    //localRuntime("maven.modrinth:cloth-config:15.0.166+neoforge")
 
-    localRuntime("maven.modrinth:cold-sweat:2.4.5")
-    localRuntime("maven.modrinth:emi:1.1.24+1.21.1+neoforge")
+    //localRuntime("maven.modrinth:better-combat:2.4.0+1.21.1-neoforge")
+    //localRuntime("maven.modrinth:hold-my-items:WDU4tqSk")
+    //localRuntime("maven.modrinth:cold-sweat:2.4.5")
+    //localRuntime("maven.modrinth:emi:1.1.24+1.21.1+neoforge")
+
+    //test ingots & gems
+    //localRuntime("maven.modrinth:mekanism:FySlQ9qE")
+    //localRuntime("maven.modrinth:immersiveengineering:uNRARSH2")
+    localRuntime("maven.modrinth:create:UjX6dr61")
+    //localRuntime("maven.modrinth:enderio:Lh2nXYYM")
+
+    //localRuntime("maven.modrinth:ae2:7Ac6mXbf")
+    //localRuntime("maven.modrinth:modern-industrialization:RlOkEiCK")
+    //localRuntime("maven.modrinth:guideme:QeYKsstN")
+
+    //localRuntime("maven.modrinth:silents-gems:79WB2Hk2")
+    //localRuntime("maven.modrinth:silent-gear:wahfTeHJ")
+    //localRuntime("maven.modrinth:silent-lib:xavD8Lt3")
+
+    //localRuntime("maven.modrinth:extreme-reactors:GddTrpmh")
+    //localRuntime("maven.modrinth:zerocore:M5tJMJmD")
+
+    localRuntime("maven.modrinth:ad-astra:9pnKHdCG")
+    localRuntime("maven.modrinth:resourceful-lib:x99nCLTm")
+    localRuntime("maven.modrinth:resourceful-config:lSbyRD6v")
+    localRuntime("maven.modrinth:common-storage-lib:SCkdlli6")
+
+    //localRuntime("maven.modrinth:oritech:yx2kjvLF")
+    //localRuntime("maven.modrinth:architectury-api:xGfBrBzj")
+    //localRuntime("maven.modrinth:athena-ctm:dJgL278E")
+
+    //localRuntime("maven.modrinth:draconic-evolution:84xwXpNh")
+    //localRuntime("maven.modrinth:brandons-core:56nwe5IX")
+    //localRuntime("maven.modrinth:codechicken-lib:up4DHm2y")
+
+    localRuntime("maven.modrinth:architects-palette:mfYFPWxH")
+    localRuntime("maven.modrinth:galosphere:IgULrnXA")
+
+    localRuntime("maven.modrinth:spelunkery:A9ac6DN7")
+    localRuntime("maven.modrinth:moonlight:gBioZPTS")
+
+    //localRuntime("maven.modrinth:uniful:t3AXHtxQ")
+    localRuntime("maven.modrinth:oreganized:7XRFCBPV")
+    localRuntime("maven.modrinth:blueprint:mXKFxfXV")
+    localRuntime("maven.modrinth:caverns-and-chasms:3lBTgzGo")
+
+    //localRuntime("maven.modrinth:mystical-agriculture:5ujEK1jL")
+    //localRuntime("maven.modrinth:mystical-agradditions:T2RK9Rzl")
+    //localRuntime("maven.modrinth:cucumber:8421rqFF")
+
+    //localRuntime("maven.modrinth:irons-jewelry:ZN1FeTfp")
+    //localRuntime("maven.modrinth:atlas-api:IkS0pyUg")
+
+    //localRuntime("maven.modrinth:tetra:lnnSJy4e")
+    //localRuntime("maven.modrinth:mutil:1h8klpbJ")
+
+    //localRuntime("maven.modrinth:cyclic:9pH2ddA0")
+    //localRuntime("maven.modrinth:flib:i46U23pv")
+
+    //localRuntime("maven.modrinth:create-big-cannons:bOiDu0LS")
+    //localRuntime("maven.modrinth:rpl:hZ6B2Z0x")
+
+    //localRuntime("curse.maven:just-dire-things-1002348:7463040")
+    //localRuntime("curse.maven:alltheores-405593:7825464")
+    //localRuntime("curse.maven:allthemodium-364466:9143638")
+
+    //localRuntime("vazkii.botania:botania-neoforge-1.21.1:456-SNAPSHOT") { transitive = false }
+    //localRuntime("maven.modrinth:patchouli:BIogJv2D")
 
 
     //compats

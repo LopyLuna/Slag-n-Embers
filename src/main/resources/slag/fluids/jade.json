@@ -1,0 +1,16 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/jade" },
+    { "tag": "c:storage_blocks/jade" },
+    { "item": "jewelry:jade" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:jade", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "sullysmod:jade", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "sullysmod:rough_jade", "amount": 126 },
+    { "item": "spelunkery:jade_shard", "amount": 18 },
+    { "item": "spelunkery:rough_jade_shard", "amount": 31 }
+  ]
+}

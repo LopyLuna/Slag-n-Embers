@@ -7,6 +7,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.context.UseOnContext;
@@ -14,8 +15,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbility;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.function.Consumer;
 
 @ParametersAreNonnullByDefault
 public class ModularToolsItem extends ModularItem {
@@ -44,7 +47,17 @@ public class ModularToolsItem extends ModularItem {
     @Override
     public boolean isDamageable(ItemStack stack) {
         var traits = Traits.of(stack);
-        return traits.tool || traits.armor;
+        return (traits.tool || traits.armor) && !traits.unbreakable;
+    }
+
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        return Traits.of(stack).unbreakable ? 0 : super.damageItem(stack, amount, entity, onBroken);
+    }
+
+    @Override
+    public int getDamage(ItemStack stack) {
+        return Traits.of(stack).unbreakable ? 0 : super.getDamage(stack);
     }
 
     @Override

@@ -1,0 +1,9 @@
+{
+  "type": "small_dust",
+  "entries": [
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:glowstone" }
+  ],
+  "light": 15,
+  "recipes": false
+}

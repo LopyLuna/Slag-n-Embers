@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "architects_palette:sunmetal_brick" },
+    { "item": "architects_palette:sunmetal_block" }
+  ],
+  "forms": [
+    { "item": "architects_palette:sunmetal_brick", "amount": 72, "cast": "slag:cast/ingots" },
+    { "item": "architects_palette:sunmetal_block", "amount": 72, "cast": "basin" }
+  ]
+}

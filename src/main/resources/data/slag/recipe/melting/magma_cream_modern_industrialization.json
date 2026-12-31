@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modern_industrialization"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slag:molten_slime_bucket"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slag:molten_blaze_bucket"
+    }
+  ],
+  "type": "slag:melting",
+  "ingredient": {
+    "item": "minecraft:magma_cream"
+  },
+  "ingredients": [],
+  "result": [
+    {
+      "id": "slag:molten_slime",
+      "amount": 36
+    },
+    {
+      "id": "slag:molten_blaze",
+      "amount": 18
+    }
+  ]
+}

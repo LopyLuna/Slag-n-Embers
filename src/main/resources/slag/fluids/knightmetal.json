@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/knightmetal" },
+    { "tag": "c:storage_blocks/knightmetal" }
+  ]
+}

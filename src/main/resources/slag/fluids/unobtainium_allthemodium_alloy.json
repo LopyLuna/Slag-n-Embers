@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/unobtainium_allthemodium_alloy" },
+    { "tag": "c:storage_blocks/unobtainium_allthemodium_alloy" }
+  ],
+  "heat": "blazing",
+  "fluids": [
+    { "fluid": "allthemodium:molten_atmunob" }
+  ]
+}

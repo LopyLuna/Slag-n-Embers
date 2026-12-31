@@ -1,0 +1,5 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "inputs": ["input", "additives"],
+  "result": "results"
+}

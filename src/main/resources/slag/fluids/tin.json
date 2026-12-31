@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/tin" },
+    { "tag": "c:storage_blocks/tin" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "spelunkery:raw_tin_nugget", "amount": 10 }
+  ]
+}

@@ -3,7 +3,6 @@ package dev.lopyluna.slag.register;
 import com.tterrag.registrate.providers.RegistrateTagsProvider;
 import dev.lopyluna.slag.SlagEmbers;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -42,58 +41,7 @@ public class AllTags {
     public static TagKey<Fluid> MOLTEN_DUSTS_SMALL = fluid("molten_dusts_small");
     public static TagKey<Fluid> MOLTEN_BALLS = fluid("molten_balls");
     public static TagKey<Fluid> MOLTEN_BALLS_SMALL = fluid("molten_balls_small");
-
-    public static void genFluidTags(RegistrateTagsProvider<Fluid> provIn) {
-        TagsProvider<Fluid> prov = new TagsProvider<>(provIn, Fluid::builtInRegistryHolder);
-
-        for (var fluid : BuiltInRegistries.FLUID) {
-            var tag = AllFluids.commonTag(fluid);
-            if (tag != null && fluid.isSource(fluid.defaultFluidState())) prov.tag(tag).add(fluid);
-        }
-
-        prov.tag(MOLTEN_METALS)
-                .add(AllFluids.MOLTEN_COPPER.getSource())
-                .add(AllFluids.MOLTEN_GOLD.getSource())
-                .add(AllFluids.MOLTEN_IRON.getSource())
-                .add(AllFluids.MOLTEN_NETHERITE.getSource())
-                .add(AllFluids.MOLTEN_DEBRIS.getSource())
-                .add(AllFluids.MOLTEN_ROSE_GOLD.getSource())
-                .add(AllFluids.MOLTEN_ALUMINIUM.getSource())
-                .add(AllFluids.MOLTEN_BRASS.getSource())
-                .add(AllFluids.MOLTEN_BRONZE.getSource())
-                .add(AllFluids.MOLTEN_CAST_IRON.getSource())
-                .add(AllFluids.MOLTEN_ELECTRUM.getSource())
-                .add(AllFluids.MOLTEN_INVAR.getSource())
-                .add(AllFluids.MOLTEN_LEAD.getSource())
-                .add(AllFluids.MOLTEN_NICKEL.getSource())
-                .add(AllFluids.MOLTEN_OSMIUM.getSource())
-                .add(AllFluids.MOLTEN_PLATINUM.getSource())
-                .add(AllFluids.MOLTEN_SILVER.getSource())
-                .add(AllFluids.MOLTEN_STEEL.getSource())
-                .add(AllFluids.MOLTEN_TIN.getSource())
-                .add(AllFluids.MOLTEN_TUNGSTEN.getSource())
-                .add(AllFluids.MOLTEN_ZINC.getSource())
-        ;
-        prov.tag(MOLTEN_GEMS)
-                .add(AllFluids.MOLTEN_DIAMOND.getSource())
-                .add(AllFluids.MOLTEN_EMERALD.getSource())
-                .add(AllFluids.MOLTEN_LAPIS.getSource())
-        ;
-        prov.tag(MOLTEN_CRYSTALS)
-                .add(AllFluids.MOLTEN_AMETHYST.getSource())
-                .add(AllFluids.MOLTEN_PRISMARINE.getSource())
-                .add(AllFluids.MOLTEN_QUARTZ.getSource())
-                .add(AllFluids.MOLTEN_ECHO.getSource())
-                .add(AllFluids.MOLTEN_ROSE_QUARTZ.getSource())
-        ;
-        prov.tag(MOLTEN_DUSTS)
-                .add(AllFluids.MOLTEN_REDSTONE.getSource())
-                .add(AllFluids.MOLTEN_OBSIDIAN.getSource())
-        ;
-        prov.tag(MOLTEN_DUSTS_SMALL)
-                .add(AllFluids.MOLTEN_GLOWSTONE.getSource())
-        ;
-    }
+    public static TagKey<Fluid> MOLTEN_RODS = fluid("molten_rods");
 
     public static TagKey<Block> HEATED_FLUIDS = block("heated_fluids");
 
@@ -198,10 +146,8 @@ public class AllTags {
                 .add(Items.RABBIT_HIDE)
                 .add(Items.RABBIT_FOOT)
                 .add(Items.SADDLE)
-                .add(Items.ENDER_PEARL)
-                .add(Items.ENDER_EYE)
-                .add(Items.MAGMA_CREAM)
                 .add(Items.FLINT)
+                .add(Items.GUNPOWDER)
                 .add(Items.HONEYCOMB)
                 .add(Items.HONEYCOMB_BLOCK)
                 .add(Items.TORCH)
@@ -209,6 +155,13 @@ public class AllTags {
                 .add(Items.SCULK)
                 .add(Items.SCULK_VEIN)
                 .add(Items.SCULK_SENSOR)
+                .add(Items.SCULK_SHRIEKER)
+                .add(Items.SCULK_CATALYST)
+                .add(Items.BONE_MEAL)
+                .add(Items.BONE_BLOCK)
+                .add(Items.BREEZE_ROD)
+                .add(Items.WIND_CHARGE)
+                .add(Items.POPPED_CHORUS_FRUIT)
                 .addOptional(SlagEmbers.loc("supplementaries", "soap"))
                 .addTag(Tags.Items.DYES)
                 .addTag(Tags.Items.LEATHERS)
@@ -219,9 +172,8 @@ public class AllTags {
                 .addTag(Tags.Items.FENCE_GATES_WOODEN)
                 .addTag(Tags.Items.CHESTS_WOODEN)
                 .addTag(Tags.Items.BARRELS_WOODEN)
-                .addTag(Tags.Items.SLIME_BALLS)
-                .addTag(Tags.Items.STORAGE_BLOCKS_SLIME)
                 .addTag(Tags.Items.DUSTS)
+                .addTag(Tags.Items.FOODS)
                 .addTag(ItemTags.CANDLES)
                 .addTag(ItemTags.LOGS)
                 .addTag(ItemTags.PLANKS)
@@ -239,7 +191,8 @@ public class AllTags {
                 .addTag(ItemTags.BAMBOO_BLOCKS)
                 .addTag(ItemTags.SAPLINGS)
                 .addTag(ItemTags.LEAVES)
-                .addOptionalTag(SlagEmbers.loc("c", "fuels"));
+                .addOptionalTag(SlagEmbers.loc("c", "fuels"))
+                .addOptionalTag(SlagEmbers.loc("c", "wax"));
 
         prov.tag(CAST_INGOTS).add(Items.NETHERITE_SCRAP).addTag(Tags.Items.INGOTS).addTag(Tags.Items.BRICKS).addOptional(SlagEmbers.loc("create", "bar_of_chocolate"));
         prov.tag(CAST_GEMS).add(Items.ECHO_SHARD).addTag(ItemTags.COALS).addTag(Tags.Items.GEMS).addTag(Tags.Items.NETHER_STARS);

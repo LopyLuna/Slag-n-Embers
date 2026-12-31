@@ -1,0 +1,8 @@
+{
+  "name": "Awakened Draconium",
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/draconium_awakened" },
+    { "tag": "c:storage_blocks/draconium_awakened" }
+  ]
+}

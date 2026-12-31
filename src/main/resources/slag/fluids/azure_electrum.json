@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/azure_electrum" },
+    { "tag": "c:storage_blocks/azure_electrum" }
+  ]
+}

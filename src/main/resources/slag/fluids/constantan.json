@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/constantan" },
+    { "tag": "c:storage_blocks/constantan" }
+  ],
+  "alloy": { "parts": { "copper": 1, "nickel": 1 }, "makes": 2 }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/aeternium" },
+    { "tag": "c:storage_blocks/aeternium" }
+  ]
+}

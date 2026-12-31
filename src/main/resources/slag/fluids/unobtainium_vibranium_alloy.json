@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/unobtainium_vibranium_alloy" },
+    { "tag": "c:storage_blocks/unobtainium_vibranium_alloy" }
+  ],
+  "heat": "blazing",
+  "fluids": [
+    { "fluid": "allthemodium:molten_vibunob" }
+  ]
+}

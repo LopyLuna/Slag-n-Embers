@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/supremium" },
+    { "tag": "c:storage_blocks/supremium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_supremium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/supremium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

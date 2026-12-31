@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/thallasium" },
+    { "tag": "c:storage_blocks/thallasium" }
+  ],
+  "ores": true
+}

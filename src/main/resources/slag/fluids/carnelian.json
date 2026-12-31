@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/carnelian" },
+    { "tag": "c:storage_blocks/carnelian" }
+  ],
+  "ores": true
+}

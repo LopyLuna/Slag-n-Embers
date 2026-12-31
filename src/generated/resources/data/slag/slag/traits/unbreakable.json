@@ -1,0 +1,12 @@
+{
+  "all_parts": true,
+  "color": "#B58CFF",
+  "effects": [
+    {
+      "type": "slag:flag",
+      "flag": "unbreakable"
+    }
+  ],
+  "id": "slag:unbreakable",
+  "sort_order": 350
+}

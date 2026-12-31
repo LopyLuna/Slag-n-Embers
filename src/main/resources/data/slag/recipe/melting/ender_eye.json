@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "slag:molten_ender_bucket"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slag:molten_blaze_bucket"
+    }
+  ],
+  "type": "slag:melting",
+  "ingredient": {
+    "item": "minecraft:ender_eye"
+  },
+  "ingredients": [],
+  "result": [
+    {
+      "id": "slag:molten_ender",
+      "amount": 72
+    },
+    {
+      "id": "slag:molten_blaze",
+      "amount": 36
+    }
+  ]
+}

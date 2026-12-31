@@ -92,6 +92,8 @@ public class AllTraits {
             .effect(AutoSmeltEffect.INSTANCE));
     public static final TraitType GLIDING = register(new TraitType.Builder("gliding").color(0x613E37)
             .effect(FlagEffect.GLIDING));
+    public static final TraitType UNBREAKABLE = register(new TraitType.Builder("unbreakable").allParts().color(0xB58CFF)
+            .effect(FlagEffect.UNBREAKABLE));
 
     private static TraitType register(TraitType.Builder builder) {
         order += 10;

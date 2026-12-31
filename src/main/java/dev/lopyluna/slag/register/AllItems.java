@@ -258,47 +258,24 @@ public class AllItems {
     }
 
     public static ShapedRecipeBuilder buildPattern(ShapedRecipeBuilder value, PartType part) {
+        for (var row : getPattern(part)) value.pattern(row);
+        return value;
+    }
+
+    public static List<String> getPattern(PartType part) {
         return switch (part.id.getPath()) {
-            case "axe_head" -> value
-                    .pattern("MM")
-                    .pattern("MR")
-                    .pattern(" R");
-            case "pickaxe_head" -> value
-                    .pattern("MMM")
-                    .pattern(" R ")
-                    .pattern(" R ");
-            case "shovel_head" -> value
-                    .pattern("M")
-                    .pattern("R")
-                    .pattern("R");
-            case "hoe_head" -> value
-                    .pattern("MM")
-                    .pattern(" R")
-                    .pattern(" R");
-            case "sword_blade" -> value
-                    .pattern("M")
-                    .pattern("R");
-            case "guard" -> value
-                    .pattern("R")
-                    .pattern("M");
-            case "plate" -> value
-                    .pattern("MR")
-                    .pattern("RM");
-            case "helmet" -> value
-                    .pattern("MMM")
-                    .pattern("R R");
-            case "chestplate" -> value
-                    .pattern("R R")
-                    .pattern("MMM")
-                    .pattern("MMM");
-            case "leggings" -> value
-                    .pattern("MMM")
-                    .pattern("M M")
-                    .pattern("R R");
-            case "boots" -> value
-                    .pattern("R R")
-                    .pattern("M M");
-            default -> value;
+            case "axe_head" -> List.of("MM", "MR", " R");
+            case "pickaxe_head" -> List.of("MMM", " R ", " R ");
+            case "shovel_head" -> List.of("M", "R", "R");
+            case "hoe_head" -> List.of("MM", " R", " R");
+            case "sword_blade" -> List.of("M", "R");
+            case "guard" -> List.of("R", "M");
+            case "plate" -> List.of("MR", "RM");
+            case "helmet" -> List.of("MMM", "R R");
+            case "chestplate" -> List.of("R R", "MMM", "MMM");
+            case "leggings" -> List.of("MMM", "M M", "R R");
+            case "boots" -> List.of("R R", "M M");
+            default -> List.of();
         };
     }
 

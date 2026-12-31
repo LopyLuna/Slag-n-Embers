@@ -1,0 +1,10 @@
+{
+  "name": "Gem Obsidian",
+  "type": "gem",
+  "entries": [
+    { "item": "cyclic:gem_obsidian" }
+  ],
+  "forms": [
+    { "item": "cyclic:gem_obsidian", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

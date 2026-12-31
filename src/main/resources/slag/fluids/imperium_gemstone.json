@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/imperium" },
+    { "tag": "c:storage_blocks/imperium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/imperium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

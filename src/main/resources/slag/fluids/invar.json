@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/invar" },
+    { "tag": "c:storage_blocks/invar" }
+  ]
+}

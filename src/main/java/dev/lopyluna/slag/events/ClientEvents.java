@@ -2,6 +2,7 @@ package dev.lopyluna.slag.events;
 
 import dev.lopyluna.slag.SlagEmbers;
 import dev.lopyluna.slag.client.HeatModel;
+import dev.lopyluna.slag.client.MoltenSprites;
 import dev.lopyluna.slag.content.blocks.basin.BasinRenderer;
 import dev.lopyluna.slag.content.blocks.crucible.CrucibleRenderer;
 import dev.lopyluna.slag.content.blocks.crucible_interface.InterfaceRenderer;
@@ -20,10 +21,16 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 
 @SuppressWarnings("removal")
 @EventBusSubscriber(modid = SlagEmbers.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEvents {
+    @SubscribeEvent
+    public static void registerSpriteSources(RegisterSpriteSourceTypesEvent event) {
+        event.register(SlagEmbers.loc("molten_fluids"), MoltenSprites.TYPE);
+    }
+
     @SubscribeEvent
     static void registerBER(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(AllBETypes.INTERFACE.get(), InterfaceRenderer::new);

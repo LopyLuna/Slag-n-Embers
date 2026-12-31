@@ -1,0 +1,8 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "item": "minecraft:prismarine_crystals" },
+    { "item": "minecraft:prismarine_shard" }
+  ],
+  "recipes": false
+}

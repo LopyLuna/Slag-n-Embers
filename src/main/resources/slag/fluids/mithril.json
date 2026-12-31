@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/mithril" },
+    { "tag": "c:storage_blocks/mithril" }
+  ],
+  "ores": true
+}

@@ -184,6 +184,10 @@ public class InterfaceScreen extends AbstractContainerScreen<InterfaceMenu> {
             if (shift) createTooltipAmounts(tooltip, amount, pNS("blocks", MelterBE.SMALL_BLOCK_SIZE), pNS("balls", MelterBE.INGOT_SIZE));
             else extra(amount, tooltip);
         };
+        if (fs.is(AllTags.MOLTEN_RODS)) return () -> {
+            if (shift) createTooltipAmounts(tooltip, amount, pNS("rods", MelterBE.INGOT_SIZE), pNS("dusts", MelterBE.INGOT_SIZE / 2));
+            else extra(amount, tooltip);
+        };
         return () -> extra(amount, tooltip);
     }
 

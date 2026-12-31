@@ -1,0 +1,10 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "architects_palette:unobtanium" },
+    { "item": "architects_palette:unobtanium_block" }
+  ],
+  "forms": [
+    { "item": "architects_palette:unobtanium", "amount": 72, "cast": "slag:cast/ingots" }
+  ]
+}

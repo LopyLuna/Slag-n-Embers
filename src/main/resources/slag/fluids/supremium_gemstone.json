@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/supremium" },
+    { "tag": "c:storage_blocks/supremium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/supremium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

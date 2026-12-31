@@ -329,17 +329,6 @@ public class MeltingRecipeBuilder implements RecipeBuilder {
                 .save(p, SlagEmbers.loc("melting/" + name + "_dusts"));
     }
 
-    public static void compatMeltable(RegistrateRecipeProvider p, String name, Fluid fluid, boolean raw) {
-        compatMeltable(p, name + "_blocks", fluid, MelterBE.BLOCK_SIZE, AllTags.itemC("storage_blocks/" + name));
-        compatMeltable(p, name + "_ingots", fluid, MelterBE.INGOT_SIZE, AllTags.itemC("ingots/" + name));
-        compatMeltable(p, name + "_nuggets", fluid, MelterBE.NUGGET_SIZE, AllTags.itemC("nuggets/" + name));
-        metalMeltable(p, name, fluid, raw);
-        if (!raw) return;
-        compatMeltable(p, "raw_" + name + "_blocks", fluid, MelterBE.BLOCK_SIZE + MelterBE.INGOT_SIZE * 3, AllTags.itemC("storage_blocks/raw_" + name));
-        compatMeltable(p, "raw_" + name + "_materials", fluid, MelterBE.INGOT_SIZE + MelterBE.NUGGET_SIZE * 3, AllTags.itemC("raw_materials/" + name));
-        compatMeltable(p, name + "_ores", fluid, MelterBE.INGOT_SIZE + MelterBE.NUGGET_SIZE * 3, AllTags.itemC("ores/" + name));
-    }
-
     public static void formMeltable(RegistrateRecipeProvider p, String name, Fluid fluid) {
         compatMeltable(p, name + "_plates", fluid, MelterBE.INGOT_SIZE, AllTags.itemC("plates/" + name));
         compatMeltable(p, name + "_rods", fluid, MelterBE.INGOT_SIZE / 2, AllTags.itemC("rods/" + name));

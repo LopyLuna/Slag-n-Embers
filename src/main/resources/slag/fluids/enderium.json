@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/enderium" },
+    { "tag": "c:storage_blocks/enderium" }
+  ],
+  "alloy": { "parts": { "lead": 3, "platinum": 1, "ender": 2 }, "makes": 4 }
+}

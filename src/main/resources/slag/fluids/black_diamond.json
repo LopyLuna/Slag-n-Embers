@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/black_diamond" },
+    { "tag": "c:storage_blocks/black_diamond" }
+  ],
+  "ores": true
+}

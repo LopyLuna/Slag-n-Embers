@@ -1,0 +1,8 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:amethyst_block" }
+  ],
+  "recipes": false
+}

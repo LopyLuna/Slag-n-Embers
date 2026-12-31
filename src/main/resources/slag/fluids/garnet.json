@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/garnet" },
+    { "tag": "c:storage_blocks/garnet" }
+  ],
+  "ores": true
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "minecraft:iron_ingot" },
+    { "item": "minecraft:iron_block" }
+  ],
+  "recipes": false
+}

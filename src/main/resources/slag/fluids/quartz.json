@@ -1,0 +1,8 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "item": "minecraft:quartz" },
+    { "item": "minecraft:quartz_block" }
+  ],
+  "recipes": false
+}

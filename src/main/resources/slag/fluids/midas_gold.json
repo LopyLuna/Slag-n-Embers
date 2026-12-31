@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/midas_gold" },
+    { "tag": "c:storage_blocks/midas_gold" }
+  ],
+  "ores": true
+}

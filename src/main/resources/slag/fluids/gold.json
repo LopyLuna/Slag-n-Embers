@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:gold_block" }
+  ],
+  "recipes": false
+}

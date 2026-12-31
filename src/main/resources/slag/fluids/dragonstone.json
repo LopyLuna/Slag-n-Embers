@@ -1,0 +1,7 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/dragonstone" },
+    { "tag": "c:storage_blocks/dragonstone" }
+  ]
+}

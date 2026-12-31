@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/lithium" },
+    { "tag": "c:storage_blocks/lithium" }
+  ],
+  "ores": true
+}

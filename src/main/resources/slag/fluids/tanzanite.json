@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/tanzanite" },
+    { "tag": "c:storage_blocks/tanzanite" },
+    { "item": "jewelry:tanzanite" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:tanzanite", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

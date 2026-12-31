@@ -1,0 +1,7 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "tag": "c:gems/fluix" },
+    { "tag": "c:storage_blocks/fluix" }
+  ]
+}

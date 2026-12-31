@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/aluminium" },
+    { "tag": "c:storage_blocks/aluminium" }
+  ],
+  "ores": true,
+  "aliases": [
+    "aluminum"
+  ]
+}

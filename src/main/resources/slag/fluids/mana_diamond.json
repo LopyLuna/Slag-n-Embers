@@ -1,0 +1,7 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/mana_diamond" },
+    { "tag": "c:storage_blocks/mana_diamond" }
+  ]
+}

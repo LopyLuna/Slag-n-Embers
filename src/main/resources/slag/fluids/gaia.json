@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/gaia" },
+    { "tag": "c:storage_blocks/gaia" }
+  ]
+}

@@ -10,7 +10,6 @@ public class Registration extends AbstractRegistrate<Registration> {
     }
 
     public void generateTags() {
-        addDataGenerator(ProviderType.FLUID_TAGS, AllTags::genFluidTags);
         addDataGenerator(ProviderType.BLOCK_TAGS, AllTags::genBlockTags);
         addDataGenerator(ProviderType.ITEM_TAGS, AllTags::genItemTags);
     }

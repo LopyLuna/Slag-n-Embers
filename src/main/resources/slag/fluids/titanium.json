@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/titanium" },
+    { "tag": "c:storage_blocks/titanium" }
+  ],
+  "ores": true
+}

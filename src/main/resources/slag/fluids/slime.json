@@ -1,0 +1,14 @@
+{
+  "type": "ball",
+  "entries": [
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:slime_block" }
+  ],
+  "forms": [
+    { "tag": "c:slime_balls", "amount": 72, "cast": "slag:cast/balls" },
+    { "tag": "c:storage_blocks/slime", "amount": 648, "cast": "basin" }
+  ],
+  "light": 0,
+  "temperature": 300,
+  "heat": "warm"
+}

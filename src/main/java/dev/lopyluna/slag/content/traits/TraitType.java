@@ -31,6 +31,7 @@ public class TraitType {
     public final float value;
     public final TraitOperation operation;
     public final float partScale;
+    public final boolean allParts;
     public final TextColor color;
     public final List<TraitEffect> effects;
     public final List<ICondition> conditions;
@@ -44,12 +45,13 @@ public class TraitType {
             Codec.FLOAT.optionalFieldOf("value", 0f).forGetter(t -> t.value),
             TraitOperation.CODEC.optionalFieldOf("operation", TraitOperation.ADD).forGetter(t -> t.operation),
             Codec.FLOAT.optionalFieldOf("part_scale", 0f).forGetter(t -> t.partScale),
+            Codec.BOOL.optionalFieldOf("all_parts", false).forGetter(t -> t.allParts),
             COLOR_CODEC.optionalFieldOf("color", GRAY).forGetter(t -> t.color),
             TraitEffect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(t -> t.effects),
             ICondition.LIST_CODEC.optionalFieldOf("conditions", List.of()).forGetter(t -> t.conditions)
     ).apply(instance, TraitType::new));
 
-    public TraitType(ResourceLocation id, int sortOrder, boolean hidden, float value, TraitOperation operation, float partScale, TextColor color, List<TraitEffect> effects, List<ICondition> conditions) {
+    public TraitType(ResourceLocation id, int sortOrder, boolean hidden, float value, TraitOperation operation, float partScale, boolean allParts, TextColor color, List<TraitEffect> effects, List<ICondition> conditions) {
         dontRegister = id == null || id.getNamespace().isEmpty() || id.getPath().isEmpty() || id.getPath().equals("null") || id.getPath().equals("empty");
         this.id = id;
         this.sortOrder = sortOrder;
@@ -57,6 +59,7 @@ public class TraitType {
         this.value = value;
         this.operation = operation;
         this.partScale = partScale;
+        this.allParts = allParts;
         this.color = color;
         this.effects = effects;
         this.conditions = conditions;
@@ -74,14 +77,14 @@ public class TraitType {
 
     @Override
     public int hashCode() {
-        return 31 * id.hashCode() + effects.hashCode() + conditions.hashCode() + Objects.hash(sortOrder, hidden, value, operation, partScale, color);
+        return 31 * id.hashCode() + effects.hashCode() + conditions.hashCode() + Objects.hash(sortOrder, hidden, value, operation, partScale, allParts, color);
     }
 
     @Override
     public boolean equals(Object obj) {
         if (obj == this) return true;
         if (!(obj instanceof TraitType other)) return false;
-        return id.equals(other.id) && sortOrder == other.sortOrder && hidden == other.hidden && value == other.value && operation == other.operation && partScale == other.partScale && color.equals(other.color) && effects.equals(other.effects) && conditions.equals(other.conditions);
+        return id.equals(other.id) && sortOrder == other.sortOrder && hidden == other.hidden && value == other.value && operation == other.operation && partScale == other.partScale && allParts == other.allParts && color.equals(other.color) && effects.equals(other.effects) && conditions.equals(other.conditions);
     }
 
     public static class Builder {
@@ -91,6 +94,7 @@ public class TraitType {
         private float value;
         private TraitOperation operation = TraitOperation.ADD;
         private float partScale;
+        private boolean allParts;
         private TextColor color = GRAY;
         private final List<TraitEffect> effects = new ArrayList<>();
         private final List<ICondition> conditions = new ArrayList<>();
@@ -103,6 +107,7 @@ public class TraitType {
         public Builder value(float value) { this.value = value; return this; }
         public Builder operation(TraitOperation operation) { this.operation = operation; return this; }
         public Builder partScale(float partScale) { this.partScale = partScale; return this; }
+        public Builder allParts() { allParts = true; return this; }
         public Builder color(int rgb) { color = TextColor.fromRgb(rgb); return this; }
         public Builder effect(TraitEffect effect) { effects.add(effect); return this; }
         public Builder effects(TraitEffect... effects) { this.effects.addAll(List.of(effects)); return this; }
@@ -111,7 +116,7 @@ public class TraitType {
         public Builder requiresTag(TagKey<Item> tag) { return condition(AllTags.present(tag)); }
 
         public TraitType register() {
-            return new TraitType(id, sortOrder, hidden, value, operation, partScale, color, List.copyOf(effects), List.copyOf(conditions));
+            return new TraitType(id, sortOrder, hidden, value, operation, partScale, allParts, color, List.copyOf(effects), List.copyOf(conditions));
         }
     }
 }

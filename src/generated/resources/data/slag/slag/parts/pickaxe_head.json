@@ -15,7 +15,11 @@
     {
       "operation": "multiply",
       "trait": "slag:attack_damage",
-      "value": 0.6
+      "value": 1.0
+    },
+    {
+      "trait": "slag:attack_damage",
+      "value": -2.0
     },
     {
       "trait": "slag:attack_speed",

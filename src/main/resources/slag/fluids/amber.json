@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/amber" },
+    { "tag": "c:storage_blocks/amber" },
+    { "item": "cyclic:gem_amber" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "cyclic:gem_amber", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/cinnabar" },
+    { "tag": "c:storage_blocks/cinnabar" },
+    { "item": "spelunkery:cinnabar" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "spelunkery:cinnabar", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "spelunkery:cinnabar_shard", "amount": 18, "cast": "slag:cast/nuggets" },
+    { "tag": "c:raw_materials/cinnabar", "amount": 126 },
+    { "tag": "c:storage_blocks/raw_cinnabar", "amount": 1134 },
+    { "item": "spelunkery:rough_cinnabar_shard", "amount": 31 }
+  ]
+}

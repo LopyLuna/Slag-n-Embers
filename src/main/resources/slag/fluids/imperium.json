@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/imperium" },
+    { "tag": "c:storage_blocks/imperium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_imperium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/imperium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

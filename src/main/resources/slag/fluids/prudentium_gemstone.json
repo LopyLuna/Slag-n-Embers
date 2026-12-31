@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/prudentium" },
+    { "tag": "c:storage_blocks/prudentium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/prudentium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

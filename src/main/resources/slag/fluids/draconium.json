@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/draconium" },
+    { "tag": "c:storage_blocks/draconium" }
+  ],
+  "ores": true
+}

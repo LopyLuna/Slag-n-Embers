@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/awakened_supremium" },
+    { "tag": "c:storage_blocks/awakened_supremium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/awakened_supremium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

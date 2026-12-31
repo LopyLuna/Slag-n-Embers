@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/turquoise" },
+    { "tag": "c:storage_blocks/turquoise" }
+  ],
+  "ores": true
+}

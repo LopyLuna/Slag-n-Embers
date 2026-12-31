@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/prudentium" },
+    { "tag": "c:storage_blocks/prudentium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_prudentium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/prudentium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

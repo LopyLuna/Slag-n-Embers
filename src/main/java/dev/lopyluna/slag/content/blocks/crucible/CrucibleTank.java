@@ -28,6 +28,7 @@ import java.util.function.Consumer;
 @ParametersAreNonnullByDefault
 public class CrucibleTank extends FluidTank {
     private static final Comparator<FluidStack> BY_AMOUNT = Comparator.comparingInt(FluidStack::getAmount).reversed();
+    private static final Comparator<AlloyingRecipe> BY_INPUTS = Comparator.comparingInt(recipe -> -recipe.getInputs().size());
     private List<FluidStack> fluids = new ArrayList<>();
     private final Consumer<List<FluidStack>> updateCallback;
     public FluidStack first = FluidStack.EMPTY;
@@ -352,13 +353,15 @@ public class CrucibleTank extends FluidTank {
         var source = manager.getRecipes();
         if (source != alloySource) {
             alloySource = source;
-            alloyRecipes = manager.getAllRecipesFor(AllRecipes.ALLOYING.get()).stream().map(RecipeHolder::value).toList();
+            alloyRecipes = manager.getAllRecipesFor(AllRecipes.ALLOYING.get()).stream().map(RecipeHolder::value).sorted(BY_INPUTS).toList();
         }
         var recipes = alloyRecipes;
         if (recipes.isEmpty()) return false;
 
         var r = findCraftable(recipes, heat);
-        alloyBudget = Math.clamp(r == null ? 0f : cost(r, heat), maxCraftsPerCall * 2f, alloyBudget + maxCraftsPerCall);
+        var cap = maxCraftsPerCall * 2f;
+        if (r != null) cap = Math.max(cap, cost(r, heat));
+        alloyBudget = Math.min(alloyBudget + maxCraftsPerCall, cap);
         for (; r != null; r = findCraftable(recipes, heat)) {
             var cost = cost(r, heat);
             if (alloyBudget < cost) break;

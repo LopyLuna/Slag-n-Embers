@@ -285,6 +285,7 @@ public class EmbersJEI implements IModPlugin {
             buckets.add(new ItemStack(source.getBucket()));
         }
         if (!fluids.isEmpty()) im.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, fluids);
+        buckets.removeIf(stack -> !known.contains(stack));
         if (!buckets.isEmpty()) im.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, buckets);
     }
 

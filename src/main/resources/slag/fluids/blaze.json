@@ -1,0 +1,13 @@
+{
+  "type": "rod",
+  "entries": [
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:blaze_rod" }
+  ],
+  "forms": [
+    { "item": "minecraft:blaze_powder", "amount": 36, "cast": "slag:cast/dusts" },
+    { "item": "minecraft:blaze_rod", "amount": 72 }
+  ],
+  "light": 15,
+  "temperature": 1500
+}

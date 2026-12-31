@@ -1,15 +1,14 @@
 package dev.lopyluna.slag.register;
 
 import dev.lopyluna.slag.SlagEmbers;
+import dev.lopyluna.slag.compat.bettercombat.BetterCombatCompat;
 import dev.lopyluna.slag.content.items.modular.DataDynamicParts;
 import dev.lopyluna.slag.content.traits.Traits;
 import dev.lopyluna.slag.content.types.Incompatible;
-import net.bettercombat.api.component.BetterCombatDataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -23,7 +22,11 @@ public class AllCreativeTabs {
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(BASE_TAB.getKey())) {
             event.remove(AllItems.DYNAMIC_PART.asStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            for (var fluid : AllFluids.HIDDEN) event.remove(new ItemStack(fluid.getSource().getBucket()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            for (var fluid : AllFluids.FLUIDS.values()) {
+                var bucket = new ItemStack(fluid.getSource().getBucket());
+                event.remove(bucket, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                if (!AllFluids.HIDDEN.contains(fluid)) event.accept(bucket, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            }
         }
         if (event.getTabKey().equals(TOOLS_PARTS_TAB.getKey())) {
             var variants = new ArrayList<ItemStack>();
@@ -67,9 +70,7 @@ public class AllCreativeTabs {
                 baseTool.set(AllDataComponents.DYNAMIC_PARTS, new DataDynamicParts(toolParts));
                 baseTool.set(AllDataComponents.MODULAR_TYPE, modular.id);
                 Traits.of(baseTool).applyComponents(baseTool);
-                if (ModList.get().isLoaded("bettercombat") && modular.betterCombatPreset != null && modular.betterCombatPreset.isPresent()) {
-                    baseTool.set(BetterCombatDataComponents.WEAPON_PRESET_ID, modular.betterCombatPreset.get());
-                }
+                BetterCombatCompat.apply(baseTool, modular);
 
                 variants.add(baseTool);
             }

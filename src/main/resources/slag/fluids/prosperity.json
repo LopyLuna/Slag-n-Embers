@@ -1,0 +1,10 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/prosperity" },
+    { "tag": "c:storage_blocks/prosperity_ingot" }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/prosperity_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

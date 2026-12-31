@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/thorium" },
+    { "tag": "c:storage_blocks/thorium" }
+  ],
+  "ores": true
+}

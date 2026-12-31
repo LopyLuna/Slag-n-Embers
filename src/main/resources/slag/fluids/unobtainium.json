@@ -1,0 +1,12 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/unobtainium" },
+    { "tag": "c:storage_blocks/unobtainium" },
+    { "item": "mythicmetals:unobtainium" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "mythicmetals:unobtainium", "amount": 72, "cast": "slag:cast/ingots" }
+  ]
+}

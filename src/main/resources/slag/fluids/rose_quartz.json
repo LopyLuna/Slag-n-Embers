@@ -1,0 +1,7 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "tag": "c:gems/rose_quartz" }
+  ],
+  "recipes": false
+}

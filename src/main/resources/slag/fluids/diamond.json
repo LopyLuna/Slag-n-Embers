@@ -1,0 +1,13 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "minecraft:diamond" },
+    { "item": "minecraft:diamond_block" }
+  ],
+  "recipes": false,
+  "forms": [
+    { "tag": "c:raw_materials/diamond", "amount": 126 },
+    { "tag": "c:storage_blocks/raw_diamond", "amount": 1134 },
+    { "item": "spelunkery:rough_diamond_shard", "amount": 31 }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/ammolite" },
+    { "tag": "c:storage_blocks/ammolite" }
+  ],
+  "ores": true
+}

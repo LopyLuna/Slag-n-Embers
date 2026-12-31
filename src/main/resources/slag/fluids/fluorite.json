@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/fluorite" },
+    { "tag": "c:storage_blocks/fluorite" }
+  ],
+  "ores": true
+}

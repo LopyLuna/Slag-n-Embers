@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "slag:rose_gold_ingot" },
+    { "item": "slag:rose_gold_block" }
+  ],
+  "recipes": false
+}

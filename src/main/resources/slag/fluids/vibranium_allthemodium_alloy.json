@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/vibranium_allthemodium_alloy" },
+    { "tag": "c:storage_blocks/vibranium_allthemodium_alloy" }
+  ],
+  "heat": "blazing",
+  "fluids": [
+    { "fluid": "allthemodium:molten_atmvib" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/prometheum" },
+    { "tag": "c:storage_blocks/prometheum" }
+  ],
+  "ores": true
+}

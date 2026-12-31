@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/soulium" },
+    { "tag": "c:storage_blocks/soulium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_soulium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/soulium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

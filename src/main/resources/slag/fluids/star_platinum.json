@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "mythicmetals:star_platinum" },
+    { "tag": "c:storage_blocks/star_platinum" }
+  ],
+  "forms": [
+    { "item": "mythicmetals:star_platinum", "amount": 72, "cast": "slag:cast/ingots" },
+    { "item": "mythicmetals:star_platinum_nugget", "amount": 8, "cast": "slag:cast/nuggets" }
+  ]
+}

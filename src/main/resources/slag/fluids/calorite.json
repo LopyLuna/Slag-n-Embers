@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/calorite" },
+    { "tag": "c:storage_blocks/calorite" }
+  ],
+  "ores": true
+}

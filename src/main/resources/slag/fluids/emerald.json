@@ -1,0 +1,13 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "minecraft:emerald" },
+    { "item": "minecraft:emerald_block" }
+  ],
+  "recipes": false,
+  "forms": [
+    { "tag": "c:raw_materials/emerald", "amount": 126 },
+    { "tag": "c:storage_blocks/raw_emerald", "amount": 1134 },
+    { "item": "spelunkery:rough_emerald_shard", "amount": 31 }
+  ]
+}

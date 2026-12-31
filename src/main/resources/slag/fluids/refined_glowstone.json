@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/refined_glowstone" },
+    { "tag": "c:storage_blocks/refined_glowstone" }
+  ]
+}

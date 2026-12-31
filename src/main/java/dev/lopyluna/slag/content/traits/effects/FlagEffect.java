@@ -16,6 +16,7 @@ public record FlagEffect(Flag flag) implements TraitEffect {
     public static final FlagEffect PIGLIN_NEUTRAL = new FlagEffect(Flag.PIGLIN_NEUTRAL);
     public static final FlagEffect SILENT = new FlagEffect(Flag.SILENT);
     public static final FlagEffect GLIDING = new FlagEffect(Flag.GLIDING);
+    public static final FlagEffect UNBREAKABLE = new FlagEffect(Flag.UNBREAKABLE);
 
     @Override
     public @Nonnull MapCodec<FlagEffect> codec() {
@@ -30,6 +31,7 @@ public record FlagEffect(Flag flag) implements TraitEffect {
             case PIGLIN_NEUTRAL -> builder.piglinNeutral = true;
             case SILENT -> builder.silent = true;
             case GLIDING -> builder.gliding = true;
+            case UNBREAKABLE -> builder.unbreakable = true;
         }
     }
 
@@ -38,7 +40,8 @@ public record FlagEffect(Flag flag) implements TraitEffect {
         DISABLE_SHIELD("disable_shield"),
         PIGLIN_NEUTRAL("piglin_neutral"),
         SILENT("silent"),
-        GLIDING("gliding");
+        GLIDING("gliding"),
+        UNBREAKABLE("unbreakable");
 
         public static final Codec<Flag> CODEC = StringRepresentable.fromEnum(Flag::values);
 

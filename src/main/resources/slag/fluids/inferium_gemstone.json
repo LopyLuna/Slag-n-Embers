@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/inferium" },
+    { "tag": "c:storage_blocks/inferium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/inferium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

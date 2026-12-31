@@ -1,0 +1,11 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "item": "galosphere:allurite_shard" },
+    { "item": "galosphere:allurite_block" }
+  ],
+  "forms": [
+    { "item": "galosphere:allurite_shard", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "galosphere:allurite_block", "amount": 288, "cast": "basin" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "mythicmetals:morkite" },
+    { "tag": "c:storage_blocks/morkite" }
+  ],
+  "forms": [
+    { "item": "mythicmetals:morkite", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/fiery" },
+    { "tag": "c:storage_blocks/fiery" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/platinum" },
+    { "tag": "c:storage_blocks/platinum" }
+  ],
+  "ores": true
+}

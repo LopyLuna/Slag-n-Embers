@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/apatite" },
+    { "tag": "c:storage_blocks/apatite" }
+  ],
+  "ores": true
+}

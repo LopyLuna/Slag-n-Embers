@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/manganese" },
+    { "tag": "c:storage_blocks/manganese" }
+  ],
+  "ores": true
+}

@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/blaze_gold" },
+    { "tag": "c:storage_blocks/blaze_gold" }
+  ]
+}

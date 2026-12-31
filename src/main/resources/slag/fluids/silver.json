@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/silver" },
+    { "tag": "c:storage_blocks/silver" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "spelunkery:raw_silver_nugget", "amount": 10 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/redstone_alloy" },
+    { "tag": "c:storage_blocks/redstone_alloy" }
+  ]
+}

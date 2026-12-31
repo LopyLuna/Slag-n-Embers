@@ -53,9 +53,11 @@ public class AllModulars {
     public static final ModularType MATTOCK = register(new ModularType.Builder("mattock")
             .modelType("handheld").sortOrder(5)
             .traits(AllTraits.TOOL, AllTraits.AXE_MINING, AllTraits.STRIPPING, AllTraits.SHIELD_BREAKING, AllTraits.HOE_MINING, AllTraits.TILLING)
+            .trait(AllTraits.ATTACK_DAMAGE, 1.5f)
             .rodCount(2)
             .segments(AllTags.PARTS_AXE_HEADS, AllTags.PARTS_HOE_HEADS)
             .itemTags(ItemTags.AXES, ItemTags.HOES, Tags.Items.MELEE_WEAPON_TOOLS)
+            .betterCombatPreset("bettercombat:axe")
             .register());
 
     public static final ModularType PRYBAR = register(new ModularType.Builder("prybar")

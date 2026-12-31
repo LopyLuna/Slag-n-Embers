@@ -3,12 +3,12 @@ package dev.lopyluna.slag.content.blocks.melter;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.lopyluna.slag.client.ClientUtils;
+import dev.lopyluna.slag.client.FluidRenderHelper;
 import dev.lopyluna.slag.content.blocks.multiblock.renderer.SafeBlockEntityRenderer;
 import dev.lopyluna.slag.content.utils.ShapeUtils;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.math.VoxelShaper;
-import net.createmod.catnip.platform.NeoForgeCatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -96,7 +96,7 @@ public class MelterRenderer extends SafeBlockEntityRenderer<MelterBE> {
             var fluid = fluids.get(i);
             if (fluid.isEmpty()) continue;
             var top = i == fluids.size() - 1 ? yMax : bottom + clampedLevel * fluid.getAmount() / total;
-            NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid, tankHullWidth, bottom, tankHullWidth, xMax, top, zMax, buffer, ms, light, false, true);
+            FluidRenderHelper.renderFluidBox(fluid, tankHullWidth, bottom, tankHullWidth, xMax, top, zMax, buffer, ms, light, false, true);
             bottom = top;
         }
         ms.popPose();

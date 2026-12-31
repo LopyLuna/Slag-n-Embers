@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/tungsten" },
+    { "tag": "c:storage_blocks/tungsten" }
+  ],
+  "ores": true
+}

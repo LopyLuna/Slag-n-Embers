@@ -1,0 +1,13 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_block" }
+  ],
+  "recipes": false,
+  "forms": [
+    { "tag": "c:raw_materials/lapis", "amount": 126 },
+    { "tag": "c:storage_blocks/raw_lapis", "amount": 1134 },
+    { "item": "spelunkery:rough_lazurite_shard", "amount": 31 }
+  ]
+}

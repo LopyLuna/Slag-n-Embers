@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/banglum" },
+    { "tag": "c:storage_blocks/banglum" }
+  ],
+  "ores": true
+}

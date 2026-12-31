@@ -1,0 +1,7 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/zirconia" },
+    { "tag": "c:storage_blocks/zirconia" }
+  ]
+}

@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -73,9 +74,9 @@ public class FluidRenderHelper {
 
             boolean positive = side.getAxisDirection() == Direction.AxisDirection.POSITIVE;
             if (side.getAxis().isHorizontal()) {
-                if (side.getAxis() == Direction.Axis.X) net.createmod.catnip.render.FluidRenderHelper.renderTiledFace(side, zMin, yMin, zMax, yMax, positive ? xMax : xMin, builder, ms, light, color, fluidTexture, 0.5f);
-                else net.createmod.catnip.render.FluidRenderHelper.renderTiledFace(side, xMin, yMin, xMax, yMax, positive ? zMax : zMin, builder, ms, light, color, fluidTexture, 0.5f);
-            } else net.createmod.catnip.render.FluidRenderHelper.renderTiledFace(side, xMin, zMin, xMax, zMax, positive ? yMax : yMin, builder, ms, light, color, fluidTexture, 0.5f);
+                if (side.getAxis() == Direction.Axis.X) renderTiledFace(side, zMin, yMin, zMax, yMax, positive ? xMax : xMin, builder, ms, light, color, fluidTexture, 0.5f);
+                else renderTiledFace(side, xMin, yMin, xMax, yMax, positive ? zMax : zMin, builder, ms, light, color, fluidTexture, 0.5f);
+            } else renderTiledFace(side, xMin, zMin, xMax, zMax, positive ? yMax : yMin, builder, ms, light, color, fluidTexture, 0.5f);
         }
         ms.popPose();
     }
@@ -143,7 +144,7 @@ public class FluidRenderHelper {
         for (var side : Direction.values()) {
             var positive = side.getAxisDirection() == Direction.AxisDirection.POSITIVE;
             if (side.getAxis() == Direction.Axis.Y) renderStillTiledFace(side, 0, 0, 1, 1, positive ? height : 0, builder, ms, light, color, still);
-            else net.createmod.catnip.render.FluidRenderHelper.renderTiledFace(side, 0, 0, 1, height, positive ? 1 : 0, builder, ms, light, color, flowing, 0.5f);
+            else renderTiledFace(side, 0, 0, 1, height, positive ? 1 : 0, builder, ms, light, color, flowing, 0.5f);
         }
     }
 
@@ -205,6 +206,7 @@ public class FluidRenderHelper {
         boolean positive = dir.getAxisDirection() == Direction.AxisDirection.POSITIVE;
         boolean horizontal = dir.getAxis().isHorizontal();
         boolean x = dir.getAxis() == Direction.Axis.X;
+        color = shade(color, dir);
 
         float shrink = texture.uvShrinkRatio() * 0.25f * textureScale;
         float centerU = texture.getU0() + (texture.getU1() - texture.getU0()) * 0.5f * textureScale;
@@ -261,6 +263,11 @@ public class FluidRenderHelper {
                 }
             }
         }
+    }
+
+    private static int shade(int color, Direction dir) {
+        var level = Minecraft.getInstance().level;
+        return level == null ? color : FastColor.ARGB32.multiply(color, FastColor.ARGB32.colorFromFloat(1f, level.getShade(dir, true), level.getShade(dir, true), level.getShade(dir, true)));
     }
 
     private static void putVertex(VertexConsumer builder, PoseStack ms, float x, float y, float z, int color, float u, float v, Direction face, int light) {

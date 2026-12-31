@@ -1,0 +1,10 @@
+{
+  "type": "other",
+  "entries": [
+    { "item": "irons_spellbooks:arcane_ingot" }
+  ],
+  "forms": [
+    { "item": "irons_spellbooks:arcane_ingot", "amount": 72, "cast": "slag:cast/ingots" }
+  ],
+  "mods": ["irons_spellbooks"]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "minecraft:netherite_scrap" },
+    { "item": "minecraft:ancient_debris" }
+  ],
+  "recipes": false
+}

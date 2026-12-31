@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "mythicmetals:starrite" },
+    { "tag": "c:storage_blocks/starrite" }
+  ],
+  "forms": [
+    { "item": "mythicmetals:starrite", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

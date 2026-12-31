@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/chromium" },
+    { "tag": "c:storage_blocks/chromium" }
+  ],
+  "ores": true
+}

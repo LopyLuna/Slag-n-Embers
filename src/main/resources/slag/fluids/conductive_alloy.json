@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/conductive_alloy" },
+    { "tag": "c:storage_blocks/conductive_alloy" }
+  ]
+}

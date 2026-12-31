@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/runite" },
+    { "tag": "c:storage_blocks/runite" }
+  ],
+  "ores": true
+}

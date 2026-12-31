@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/alexandrite" },
+    { "tag": "c:storage_blocks/alexandrite" }
+  ],
+  "ores": true
+}

@@ -26,7 +26,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "OptionalUsedAsFieldOrParameterType"})
 public class ModularType {
     public final ResourceLocation id;
 
@@ -56,7 +56,7 @@ public class ModularType {
                     Incompatible.CODEC.optionalFieldOf("incompatible", Incompatible.EMPTY).forGetter(m -> m.incompatible),
                     ICondition.LIST_CODEC.optionalFieldOf("conditions", List.of()).forGetter(m -> m.conditions),
                     TagKey.codec(Registries.ITEM).listOf().optionalFieldOf("item_tags", new ArrayList<>()).forGetter(m -> m.itemTags),
-                    ResourceLocation.CODEC.optionalFieldOf("betterCombatPreset").forGetter(m -> m.betterCombatPreset)
+                    ResourceLocation.CODEC.optionalFieldOf("better_combat_preset").forGetter(m -> m.betterCombatPreset)
             ).apply(instance, ModularType::new)
     );
 
@@ -108,7 +108,7 @@ public class ModularType {
         return false;
     }
 
-    @SuppressWarnings("unused")
+    @SuppressWarnings({"unused", "UnusedReturnValue"})
     public static class Builder {
         private final ResourceLocation id;
         private String modelType = "";

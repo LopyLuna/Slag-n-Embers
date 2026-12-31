@@ -42,11 +42,13 @@ public class Recycling {
         var filter = pending;
         var melts = new IdentityHashMap<Item, Melt>();
         var manual = Collections.<Item>newSetFromMap(new IdentityHashMap<>());
+        var blocked = Collections.<Item>newSetFromMap(new IdentityHashMap<>());
         var sources = new ArrayList<RecipeHolder<?>>();
         for (var holder : recipes) {
             var recipe = holder.value();
             if (recipe instanceof MeltingRecipe melting) index(melts, manual, melting);
             else if (usable(holder, filter)) sources.add(holder);
+            else if (TYPES.contains(recipe.getType()) && !recipe.isSpecial()) blocked.add(recipe.getResultItem(registries).getItem());
         }
         sources.sort(Comparator.comparing(holder -> holder.id().toString()));
 
@@ -54,10 +56,43 @@ public class Recycling {
         var candidates = new ArrayList<Candidate>();
         for (var holder : sources) collect(holder, registries, manual, filter, candidates);
 
-        var worthless = Collections.newSetFromMap(new IdentityHashMap<Item, Boolean>());
-        for (var candidate : candidates) if (worthless(candidate, free)) worthless.add(candidate.result);
+        var worthless = worthless(candidates, melts, free);
         candidates.removeIf(candidate -> worthless.contains(candidate.result));
 
+        var generated = solve(candidates, melts, free);
+        var cooked = cooked(sources, melts, blocked, filter, registries);
+        if (!cooked.isEmpty()) {
+            melts.keySet().removeAll(generated.keySet());
+            melts.putAll(cooked);
+            candidates.removeIf(candidate -> cooked.containsKey(candidate.result));
+            generated = solve(candidates, melts, free);
+            generated.putAll(cooked);
+        }
+
+        var list = new ArrayList<RecipeHolder<?>>();
+        for (var entry : generated.entrySet()) if (!entry.getValue().fluids.isEmpty() && entry.getValue().total <= MelterBE.CAPACITY) list.add(holder(entry.getKey(), entry.getValue()));
+        list.sort(Comparator.comparing(holder -> holder.id().toString()));
+        if (!list.isEmpty()) SlagEmbers.LOGGER.info("Generated {} recycling recipes from crafting, cooking, stonecutting and smithing recipes", list.size());
+        return list;
+    }
+
+    private static Map<Item, Melt> cooked(List<RecipeHolder<?>> sources, Map<Item, Melt> melts, Set<Item> blocked, Filter filter, HolderLookup.Provider registries) {
+        var cooked = new IdentityHashMap<Item, Melt>();
+        for (var holder : sources) {
+            if (!(holder.value() instanceof AbstractCookingRecipe recipe)) continue;
+            var result = recipe.getResultItem(registries);
+            var melt = melts.get(result.getItem());
+            if (melt == null || result.isEmpty()) continue;
+            for (var item : items(recipe.getIngredients().getFirst())) {
+                if (melts.containsKey(item) || blocked.contains(item) || excluded(item, filter)) continue;
+                var known = cooked.get(item);
+                if (known == null || melt.total * result.getCount() < known.total) cooked.put(item, melt.times(result.getCount()));
+            }
+        }
+        return cooked;
+    }
+
+    private static Map<Item, Melt> solve(List<Candidate> candidates, Map<Item, Melt> melts, Map<Item, Boolean> free) {
         var generated = new IdentityHashMap<Item, Melt>();
         for (var pass = 0; pass < PASSES; pass++) {
             var changed = false;
@@ -94,12 +129,7 @@ public class Recycling {
                 changed = true;
             }
         }
-
-        var list = new ArrayList<RecipeHolder<?>>();
-        for (var entry : generated.entrySet()) if (!entry.getValue().fluids.isEmpty() && entry.getValue().total <= MelterBE.CAPACITY) list.add(holder(entry.getKey(), entry.getValue()));
-        list.sort(Comparator.comparing(holder -> holder.id().toString()));
-        if (!list.isEmpty()) SlagEmbers.LOGGER.info("Generated {} recycling recipes from crafting, cooking, stonecutting and smithing recipes", list.size());
-        return list;
+        return generated;
     }
 
     private static boolean usable(RecipeHolder<?> holder, Filter filter) {
@@ -227,15 +257,24 @@ public class Recycling {
         return best;
     }
 
-    private static boolean worthless(Candidate candidate, Map<Item, Boolean> free) {
-        for (var options : candidate.inputs) {
-            var any = false;
-            for (var option : options) if (free.computeIfAbsent(option, Recycling::free)) {
-                any = true;
-                break;
+    private static Set<Item> worthless(List<Candidate> candidates, Map<Item, Melt> melts, Map<Item, Boolean> free) {
+        var valued = Collections.<Item>newSetFromMap(new IdentityHashMap<>());
+        valued.addAll(melts.keySet());
+        for (var candidate : candidates) valued.add(candidate.result);
+        var worthless = Collections.<Item>newSetFromMap(new IdentityHashMap<>());
+        for (var changed = true; changed; ) {
+            changed = false;
+            for (var candidate : candidates) if (!worthless.contains(candidate.result) && worthless(candidate, valued, free)) {
+                worthless.add(candidate.result);
+                valued.remove(candidate.result);
+                changed = true;
             }
-            if (!any) return false;
         }
+        return worthless;
+    }
+
+    private static boolean worthless(Candidate candidate, Set<Item> valued, Map<Item, Boolean> free) {
+        for (var options : candidate.inputs) if (Arrays.stream(options).noneMatch(option -> !valued.contains(option) && free.computeIfAbsent(option, Recycling::free))) return false;
         return true;
     }
 
@@ -293,7 +332,13 @@ public class Recycling {
 
     private record Candidate(Item result, int count, List<Item[]> inputs) {}
 
-    private record Melt(Map<Fluid, Integer> fluids, Tiers tier, int total) {}
+    private record Melt(Map<Fluid, Integer> fluids, Tiers tier, int total) {
+        private Melt times(int count) {
+            var scaled = new LinkedHashMap<Fluid, Integer>();
+            fluids.forEach((fluid, amount) -> scaled.put(fluid, amount * count));
+            return new Melt(scaled, tier, total * count);
+        }
+    }
 
     private record Filter(Set<String> namespaces, Set<String> items, Set<ResourceLocation> recipes) {}
 }

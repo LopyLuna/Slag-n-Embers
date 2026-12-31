@@ -5,6 +5,7 @@ import dev.lopyluna.slag.compat.create.CreateCompat;
 import dev.lopyluna.slag.config.SlagCommonConfigs;
 import dev.lopyluna.slag.config.SlagServerConfigs;
 import dev.lopyluna.slag.content.EmbersDatagen;
+import dev.lopyluna.slag.content.fluids.MoltenFluids;
 import dev.lopyluna.slag.content.jei.EmbersRecipesJEI;
 import dev.lopyluna.slag.content.utils.EmbersRegistration;
 import dev.lopyluna.slag.content.utils.ItemResult;
@@ -62,6 +63,7 @@ public class SlagEmbers {
         modEventBus.addListener(AllCreativeTabs::addCreative);
         modEventBus.addListener(AllNetworks::onRegisterPayloadHandlers);
         modEventBus.addListener(AllSoundEvents::register);
+        modEventBus.addListener(MoltenFluids::addPacks);
         modEventBus.addListener(EventPriority.HIGHEST, EmbersDatagen::gatherDataHighPriority);
         modEventBus.addListener(EventPriority.LOWEST, EmbersDatagen::gatherData);
         modContainer.registerConfig(ModConfig.Type.COMMON, SlagCommonConfigs.SPEC);

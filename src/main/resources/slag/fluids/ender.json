@@ -1,0 +1,9 @@
+{
+  "type": "small_ball",
+  "entries": [
+    { "item": "minecraft:ender_pearl" }
+  ],
+  "forms": [
+    { "item": "minecraft:ender_pearl", "amount": 72, "cast": "slag:cast/balls" }
+  ]
+}

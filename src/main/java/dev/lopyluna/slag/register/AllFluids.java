@@ -3,8 +3,12 @@ package dev.lopyluna.slag.register;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.tterrag.registrate.builders.FluidBuilder;
+import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.FluidEntry;
+import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import dev.lopyluna.slag.SlagEmbers;
+import dev.lopyluna.slag.content.fluids.MoltenFluid;
+import dev.lopyluna.slag.content.fluids.MoltenFluids;
 import dev.lopyluna.slag.content.utils.Registration;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Camera;
@@ -17,10 +21,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +44,6 @@ import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -51,117 +52,81 @@ import static dev.lopyluna.slag.SlagEmbers.REG;
 
 @SuppressWarnings("unused")
 public class AllFluids {
-    public static final Map<FluidEntry<LavaLikeFluid.Flowing>, TagKey<Item>> COMPAT = new LinkedHashMap<>();
+    public static final String MOLTEN = "molten_";
+    public static final Map<String, FluidEntry<LavaLikeFluid.Flowing>> FLUIDS = new LinkedHashMap<>();
     public static List<FluidEntry<LavaLikeFluid.Flowing>> HIDDEN = List.of();
 
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_OBSIDIAN =
-            newMoltenFluid(REG, "Obsidian", () -> 0x3B145F).register();
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_OBSIDIAN = molten("obsidian");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_AMETHYST = molten("amethyst");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_COPPER = molten("copper");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_DEBRIS = molten("debris");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_DIAMOND = molten("diamond");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ECHO = molten("echo");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_EMERALD = molten("emerald");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_GLOWSTONE = molten("glowstone");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_GOLD = molten("gold");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_IRON = molten("iron");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_LAPIS = molten("lapis");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_NETHERITE = molten("netherite");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_PRISMARINE = molten("prismarine");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_QUARTZ = molten("quartz");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_REDSTONE = molten("redstone");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ROSE_GOLD = molten("rose_gold");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ALUMINIUM = molten("aluminium");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_BRASS = molten("brass");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_BRONZE = molten("bronze");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_CAST_IRON = molten("cast_iron");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ELECTRUM = molten("electrum");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_INVAR = molten("invar");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_LEAD = molten("lead");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_NICKEL = molten("nickel");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_OSMIUM = molten("osmium");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_PLATINUM = molten("platinum");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ROSE_QUARTZ = molten("rose_quartz");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_SILVER = molten("silver");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_STEEL = molten("steel");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_TIN = molten("tin");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_TUNGSTEN = molten("tungsten");
+    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ZINC = molten("zinc");
 
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_AMETHYST =
-            newMoltenFluid(REG, "Amethyst", () -> 0xAC87CF).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_COPPER =
-            newMoltenFluid(REG, "Copper", () -> 0xBC674C).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_DEBRIS =
-            newMoltenFluid(REG, "Debris", () -> 0x5C3A30).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_DIAMOND =
-            newMoltenFluid(REG, "Diamond", () -> 0x54CAC1).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ECHO =
-            newMoltenFluid(REG, "Echo", () -> 0x0E5A68).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_EMERALD =
-            newMoltenFluid(REG, "Emerald", () -> 0x40C066).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_GLOWSTONE =
-            newMoltenFluid(REG, "Glowstone", () -> 0xD9A45C).properties(b -> b.lightLevel(15)).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_GOLD =
-            newMoltenFluid(REG, "Gold", () -> 0xEDCC68).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_IRON =
-            newMoltenFluid(REG, "Iron", () -> 0xACB2B4).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_LAPIS =
-            newMoltenFluid(REG, "Lapis", () -> 0x2A54A5).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_NETHERITE =
-            newMoltenFluid(REG, "Netherite", () -> 0x50474E).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_PRISMARINE =
-            newMoltenFluid(REG, "Prismarine", () -> 0x7BB5A4).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_QUARTZ =
-            newMoltenFluid(REG, "Quartz", () -> 0xD9D1C3).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_REDSTONE =
-            newMoltenFluid(REG, "Redstone", () -> 0x910F04).register();
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ROSE_GOLD =
-            newMoltenFluid(REG, "Rose Gold", () -> 0xEBAFB6).register();
-
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ALUMINIUM =
-            compatFluid(REG, "Aluminium", () -> 0xBDB6B8);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_BRASS =
-            compatFluid(REG, "Brass", () -> 0xDDB878);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_BRONZE =
-            compatFluid(REG, "Bronze", () -> 0xC88556);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_CAST_IRON =
-            compatFluid(REG, "Cast Iron", () -> 0x414143);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ELECTRUM =
-            compatFluid(REG, "Electrum", () -> 0xE1C382);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_INVAR =
-            compatFluid(REG, "Invar", () -> 0xAEB0C8);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_LEAD =
-            compatFluid(REG, "Lead", () -> 0x595468);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_NICKEL =
-            compatFluid(REG, "Nickel", () -> 0xD6B879);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_OSMIUM =
-            compatFluid(REG, "Osmium", () -> 0xA5B7C7);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_PLATINUM =
-            compatFluid(REG, "Platinum", () -> 0x9EC3D2);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ROSE_QUARTZ =
-            compatFluid(REG, "Rose Quartz", () -> 0xF07A92, AllTags.ROSE_QUARTZ);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_SILVER =
-            compatFluid(REG, "Silver", () -> 0x97A2A9);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_STEEL =
-            compatFluid(REG, "Steel", () -> 0x6F6A6E);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_TIN =
-            compatFluid(REG, "Tin", () -> 0xB0CACD);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_TUNGSTEN =
-            compatFluid(REG, "Tungsten", () -> 0xB2B589);
-    public static final FluidEntry<LavaLikeFluid.Flowing> MOLTEN_ZINC =
-            compatFluid(REG, "Zinc", () -> 0xA7BAA4);
-
-    public static FluidBuilder<LavaLikeFluid.Flowing, Registration> newMoltenFluid(Registration reg, String type, Supplier<Integer> hexColor) {
-        var name = "Molten " + type;
-        String id = name.toLowerCase(Locale.ROOT).replace(" ", "_");
-        return standardFluidLavaLike(reg, id, TintableFluidType.create(hexColor.get(), () -> 0.025f))
-                .lang(name)
-                .renderType(() -> RenderType::solid)
-                .properties(b -> b
-                        .lightLevel(12)
-                        .viscosity(6000)
-                        .density(1600)
-                        .temperature(1000)
-                        .canSwim(false)
-                        .canDrown(false)
-                        .pathType(PathType.LAVA)
-                        .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA)
-                        .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)
-                ).fluidProperties(p -> p.levelDecreasePerBlock(2)
-                        .tickRate(10)
-                        .slopeFindDistance(3)
-                        .explosionResistance(100f))
-                .tag(AllTags.fluidC(id), FluidTags.LAVA)
-                .source(LavaLikeFluid.Source::new)
-                .bucket()
-                .tag(AllTags.itemC("buckets/" + id))
-                .build()
-                .block()
-                .tag(AllTags.HEATED_FLUIDS)
-                .build();
-    }
-
-    public static FluidEntry<LavaLikeFluid.Flowing> compatFluid(Registration reg, String type, Supplier<Integer> hexColor) {
-        return compatFluid(reg, type, hexColor, AllTags.itemC("ingots/" + type.toLowerCase(Locale.ROOT).replace(" ", "_")));
-    }
-
-    public static FluidEntry<LavaLikeFluid.Flowing> compatFluid(Registration reg, String type, Supplier<Integer> hexColor, TagKey<Item> tag) {
-        var entry = newMoltenFluid(reg, type, hexColor).register();
-        COMPAT.put(entry, tag);
+    public static FluidEntry<LavaLikeFluid.Flowing> molten(String name) {
+        var entry = FLUIDS.get(name);
+        if (entry == null) FLUIDS.put(name, entry = newMoltenFluid(REG, MOLTEN + name, MoltenFluids.ALL.getOrDefault(name, MoltenFluid.DEFAULT)).register());
         return entry;
     }
 
-    public static final String MOLTEN = "molten_";
+    public static FluidBuilder<LavaLikeFluid.Flowing, Registration> newMoltenFluid(Registration reg, String id, MoltenFluid fluid) {
+        var hot = fluid.hot();
+        return reg.fluid(id, SlagEmbers.loc("fluid/" + id + "_still"), SlagEmbers.loc("fluid/" + id + "_flow"), TintableFluidType.create(fluid.color().orElse(0x808080), () -> hot ? 0.025f : 0.1f), LavaLikeFluid.Flowing::new)
+                .setData(ProviderType.LANG, NonNullBiConsumer.noop())
+                .renderType(() -> hot ? RenderType::solid : RenderType::translucent)
+                .properties(b -> b
+                        .lightLevel(fluid.light())
+                        .viscosity(hot ? 6000 : 2000)
+                        .density(hot ? 1600 : 1100)
+                        .temperature(fluid.temperature())
+                        .canSwim(!hot)
+                        .canDrown(!hot)
+                        .canExtinguish(!hot)
+                        .supportsBoating(!hot)
+                        .fallDistanceModifier(hot ? 0.5f : 0f)
+                        .pathType(hot ? PathType.LAVA : PathType.WATER)
+                        .sound(SoundActions.BUCKET_FILL, hot ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL)
+                        .sound(SoundActions.BUCKET_EMPTY, hot ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY)
+                ).fluidProperties(p -> p.levelDecreasePerBlock(hot ? 2 : 1)
+                        .tickRate(hot ? 10 : 5)
+                        .slopeFindDistance(hot ? 3 : 4)
+                        .explosionResistance(100f))
+                .source(LavaLikeFluid.Source::new)
+                .bucket()
+                .setData(ProviderType.LANG, NonNullBiConsumer.noop())
+                .model(NonNullBiConsumer.noop())
+                .build()
+                .block()
+                .setData(ProviderType.LANG, NonNullBiConsumer.noop())
+                .blockstate(NonNullBiConsumer.noop())
+                .build();
+    }
 
     public static @Nullable TagKey<Fluid> commonTag(Fluid fluid) {
         var id = BuiltInRegistries.FLUID.getKey(fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid);
@@ -170,15 +135,13 @@ public class AllFluids {
     }
 
     public static List<FluidEntry<LavaLikeFluid.Flowing>> updateHidden() {
-        return HIDDEN = COMPAT.entrySet().stream().filter(e -> BuiltInRegistries.ITEM.getTag(e.getValue()).map(tag -> tag.size() == 0).orElse(true)).map(Map.Entry::getKey).toList();
+        return HIDDEN = FLUIDS.entrySet().stream().filter(e -> !MoltenFluids.ALL.getOrDefault(e.getKey(), MoltenFluid.DEFAULT).present(e.getKey())).map(Map.Entry::getValue).toList();
     }
 
-    public static void register() {}
-
-
-    public static FluidBuilder<LavaLikeFluid.Flowing, Registration> standardFluidLavaLike(Registration reg, String name, FluidBuilder.FluidTypeFactory typeFactory) {
-        return reg.fluid(name, SlagEmbers.loc("fluid/" + name + "_still"), SlagEmbers.loc("fluid/" + name + "_flow"), typeFactory, LavaLikeFluid.Flowing::new).tag(AllTags.HOT_FLUIDS);
+    public static void register() {
+        MoltenFluids.ALL.keySet().forEach(AllFluids::molten);
     }
+
 
     public static FluidBuilder<BaseFlowingFluid.Flowing, Registration> standardFluid(Registration reg, String name, FluidBuilder.FluidTypeFactory typeFactory) {
         return reg.fluid(name, SlagEmbers.loc("fluid/" + name + "_still"), SlagEmbers.loc("fluid/" + name + "_flow"), typeFactory);
@@ -190,7 +153,12 @@ public class AllFluids {
             super(properties);
         }
 
+        private boolean hot() {
+            return getFluidType().getTemperature() >= 1000;
+        }
+
         public void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
+            if (!hot()) return;
             var above = pos.above();
             if (level.getBlockState(above).isAir() && !level.getBlockState(above).isSolidRender(level, above)) {
                 if (random.nextInt(100) == 0) {
@@ -203,7 +171,7 @@ public class AllFluids {
 
         @SuppressWarnings("deprecation")
         public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
-            if (level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
+            if (hot() && level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
                 int i = random.nextInt(3);
                 if (i > 0) {
                     var relPos = pos;
@@ -240,7 +208,8 @@ public class AllFluids {
         }
 
         protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
-            this.fizz(level, pos);
+            if (hot()) fizz(level, pos);
+            else super.beforeDestroyingBlock(level, pos, state);
         }
 
         private void fizz(LevelAccessor level, BlockPos pos) {
@@ -269,24 +238,33 @@ public class AllFluids {
     public static class TintableFluidType extends AllFluids.TintedFluidType {
         private Vector3f fogColor;
         private Supplier<Float> fogDistance;
+        private int alpha = 0xFF;
 
         public static FluidBuilder.FluidTypeFactory create(int fogColor, Supplier<Float> fogDistance) {
             return (p, s, f) -> {
                 var fluidType = new TintableFluidType(p, s, f);
-                fluidType.fogColor = new Color(fogColor, false).asVectorF();
+                fluidType.setColor(fogColor);
                 fluidType.fogDistance = fogDistance;
                 return fluidType;
             };
+        }
+
+        public void setColor(int color) {
+            fogColor = new Color(color, false).asVectorF();
+        }
+
+        public void setAlpha(int alpha) {
+            this.alpha = alpha;
         }
 
         private TintableFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture) { super(properties, stillTexture, flowingTexture); }
 
 
         @Override protected int getTintColor(FluidStack stack) {
-            return NO_TINT;
+            return alpha << 24 | 0x00ffffff;
         }
         @Override public int getTintColor(FluidState state, BlockAndTintGetter world, BlockPos pos) {
-            return 0x00ffffff;
+            return alpha << 24 | 0x00ffffff;
         }
         @Override protected Vector3f getCustomFogColor() {
             return fogColor;

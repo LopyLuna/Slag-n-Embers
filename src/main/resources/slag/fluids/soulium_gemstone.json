@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/soulium" },
+    { "tag": "c:storage_blocks/soulium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/soulium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

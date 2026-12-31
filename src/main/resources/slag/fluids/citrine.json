@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/citrine" },
+    { "tag": "c:storage_blocks/citrine" },
+    { "item": "jewelry:citrine" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:citrine", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

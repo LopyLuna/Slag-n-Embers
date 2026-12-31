@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/sunstone" },
+    { "tag": "c:storage_blocks/sunstone" }
+  ],
+  "ores": true
+}

@@ -1,0 +1,6 @@
+{
+  "type": "silentgear:alloy_making/gem",
+  "inputs": ["ingredients"],
+  "result": "result",
+  "always": true
+}

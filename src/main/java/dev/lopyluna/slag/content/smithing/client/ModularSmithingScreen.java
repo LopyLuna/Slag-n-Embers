@@ -120,6 +120,7 @@ public class ModularSmithingScreen extends AbstractContainerScreen<ModularSmithi
         var stats = new ArrayList<Line>();
         var traits = item.getTraits(stack);
         var dura = item.getDura(stack);
+        var durability = traits.unbreakable ? "∞" : AllLangs.format(dura);
         var tier = item.getTier(stack);
         var ench = Math.round(item.getEnch(stack));
         if (traits.armor) {
@@ -127,7 +128,7 @@ public class ModularSmithingScreen extends AbstractContainerScreen<ModularSmithi
             var kbRes = item.getKbRes(stack);
             var tough = Math.round(item.getTough(stack));
             stat(stats, "modular_defense", defense, AllLangs.format(defense));
-            stat(stats, "modular_durability", dura, AllLangs.format(dura));
+            stat(stats, "modular_durability", dura, durability);
             stat(stats, "modular_knockback_resistance", kbRes, AllLangs.format(kbRes));
             stat(stats, "modular_toughness", tough, AllLangs.format(tough));
         } else {
@@ -135,7 +136,7 @@ public class ModularSmithingScreen extends AbstractContainerScreen<ModularSmithi
             var attackSpeed = item.getAttackSpeed(stack);
             var speed = item.getSpeed(stack);
             stat(stats, "modular_damage", sharp, AllLangs.format(1 + sharp));
-            stat(stats, "modular_durability", dura, AllLangs.format(dura));
+            stat(stats, "modular_durability", dura, durability);
             stat(stats, "modular_attack_speed", attackSpeed, AllLangs.format(4 - attackSpeed));
             stat(stats, "modular_mine_speed", speed, AllLangs.format(speed));
         }

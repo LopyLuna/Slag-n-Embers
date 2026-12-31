@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/tertium" },
+    { "tag": "c:storage_blocks/tertium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_tertium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/tertium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

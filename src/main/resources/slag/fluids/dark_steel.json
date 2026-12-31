@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/dark_steel" },
+    { "tag": "c:storage_blocks/dark_steel" }
+  ]
+}

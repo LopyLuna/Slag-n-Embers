@@ -1,0 +1,5 @@
+{
+  "type": "immersiveengineering:alloy",
+  "inputs": ["input0", "input1"],
+  "result": "result"
+}

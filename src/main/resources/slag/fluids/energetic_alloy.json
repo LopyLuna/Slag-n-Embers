@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/energetic_alloy" },
+    { "tag": "c:storage_blocks/energetic_alloy" }
+  ]
+}

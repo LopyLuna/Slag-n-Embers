@@ -1,0 +1,6 @@
+{
+  "type": "silentgear:alloy_making/metal",
+  "inputs": ["ingredients"],
+  "result": "result",
+  "always": true
+}

@@ -1,0 +1,10 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/awakened_supremium" },
+    { "tag": "c:storage_blocks/awakened_supremium_ingot" }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/awakened_supremium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

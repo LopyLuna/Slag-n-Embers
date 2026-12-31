@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/kyanite" },
+    { "tag": "c:storage_blocks/kyanite" }
+  ],
+  "ores": true
+}

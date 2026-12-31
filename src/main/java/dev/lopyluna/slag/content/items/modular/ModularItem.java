@@ -2,6 +2,7 @@ package dev.lopyluna.slag.content.items.modular;
 
 import com.tterrag.registrate.providers.RegistrateLangProvider;
 import com.tterrag.registrate.util.RegistrateDistExecutor;
+import dev.lopyluna.slag.compat.bettercombat.BetterCombatCompat;
 import dev.lopyluna.slag.client.ClientTooltips;
 import dev.lopyluna.slag.client.render.SimpleCustomRenderer;
 import dev.lopyluna.slag.content.items.dynamic_part.IModularItem;
@@ -182,6 +183,7 @@ public class ModularItem extends Item implements IModularItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide && BetterCombatCompat.missing(stack)) BetterCombatCompat.apply(stack, getModularType(stack));
         for (var hook : Traits.of(stack).inventoryTick) hook.effect().inventoryTick(hook.trait(), stack, level, entity, slot, selected);
     }
 

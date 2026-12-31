@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/prosperity" },
+    { "tag": "c:storage_blocks/prosperity_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/prosperity", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

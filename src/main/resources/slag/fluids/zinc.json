@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/zinc" },
+    { "tag": "c:storage_blocks/zinc" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "spelunkery:raw_zinc_nugget", "amount": 10 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "minecraft:copper_ingot" },
+    { "item": "minecraft:copper_block" }
+  ],
+  "recipes": false,
+  "forms": [
+    { "tag": "c:ingots/exposed_copper", "amount": 72 },
+    { "tag": "c:ingots/weathered_copper", "amount": 72 },
+    { "tag": "c:ingots/oxidized_copper", "amount": 72 }
+  ]
+}

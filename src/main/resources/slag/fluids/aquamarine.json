@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/aquamarine" },
+    { "tag": "c:storage_blocks/aquamarine" }
+  ],
+  "ores": true
+}

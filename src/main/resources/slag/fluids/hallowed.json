@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/hallowed" },
+    { "tag": "c:storage_blocks/hallowed" }
+  ]
+}

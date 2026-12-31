@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/sapphire" },
+    { "tag": "c:storage_blocks/sapphire" },
+    { "item": "jewelry:sapphire" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:sapphire", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

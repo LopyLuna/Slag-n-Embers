@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/lumium" },
+    { "tag": "c:storage_blocks/lumium" }
+  ],
+  "alloy": { "parts": { "tin": 3, "silver": 1, "glowstone": 4 }, "makes": 4 }
+}

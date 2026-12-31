@@ -1,0 +1,14 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/lead" },
+    { "tag": "c:storage_blocks/lead" }
+  ],
+  "ores": true,
+  "fluids": [
+    { "fluid": "oreganized:molten_lead", "block": 1000 }
+  ],
+  "forms": [
+    { "item": "spelunkery:raw_lead_nugget", "amount": 10 }
+  ]
+}

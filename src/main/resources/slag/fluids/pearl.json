@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/pearl" },
+    { "tag": "c:storage_blocks/pearl" }
+  ],
+  "ores": true
+}

@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/terrasteel" },
+    { "tag": "c:storage_blocks/terrasteel" }
+  ]
+}

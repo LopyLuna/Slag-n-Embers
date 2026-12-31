@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/antimony" },
+    { "tag": "c:storage_blocks/antimony" }
+  ],
+  "ores": true
+}

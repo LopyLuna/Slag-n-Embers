@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/palladium" },
+    { "tag": "c:storage_blocks/palladium" }
+  ],
+  "ores": true
+}

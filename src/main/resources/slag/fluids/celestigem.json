@@ -1,0 +1,11 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "justdirethings:celestigem" },
+    { "item": "justdirethings:celestigem_block" }
+  ],
+  "forms": [
+    { "item": "justdirethings:celestigem", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "justdirethings:celestigem_block", "amount": 648, "cast": "basin" }
+  ]
+}

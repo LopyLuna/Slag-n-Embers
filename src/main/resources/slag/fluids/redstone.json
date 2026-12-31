@@ -1,0 +1,8 @@
+{
+  "type": "dust",
+  "entries": [
+    { "item": "minecraft:redstone" },
+    { "item": "minecraft:redstone_block" }
+  ],
+  "recipes": false
+}

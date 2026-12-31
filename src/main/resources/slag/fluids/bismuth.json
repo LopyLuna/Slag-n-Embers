@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/bismuth" },
+    { "tag": "c:storage_blocks/bismuth" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "spelunkery:raw_bismuth_nugget", "amount": 10 }
+  ]
+}

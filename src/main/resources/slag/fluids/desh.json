@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/desh" },
+    { "tag": "c:storage_blocks/desh" }
+  ],
+  "ores": true
+}

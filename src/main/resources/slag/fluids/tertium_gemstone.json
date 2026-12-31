@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/tertium" },
+    { "tag": "c:storage_blocks/tertium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/tertium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

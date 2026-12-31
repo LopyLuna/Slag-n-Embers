@@ -1,0 +1,9 @@
+{
+  "type": "other",
+  "entries": [
+    { "item": "irons_spellbooks:arcane_essence" }
+  ],
+  "forms": [
+    { "item": "irons_spellbooks:arcane_essence", "amount": 72, "cast": "slag:cast/dusts" }
+  ]
+}

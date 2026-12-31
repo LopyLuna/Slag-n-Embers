@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/iolite" },
+    { "tag": "c:storage_blocks/iolite" }
+  ],
+  "ores": true
+}

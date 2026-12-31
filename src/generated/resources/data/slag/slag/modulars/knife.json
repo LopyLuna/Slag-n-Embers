@@ -1,5 +1,5 @@
 {
-  "betterCombatPreset": "bettercombat:dagger",
+  "better_combat_preset": "bettercombat:dagger",
   "conditions": [
     {
       "type": "neoforge:mod_loaded",

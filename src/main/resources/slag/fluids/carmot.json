@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/carmot" },
+    { "tag": "c:storage_blocks/carmot" }
+  ],
+  "ores": true
+}

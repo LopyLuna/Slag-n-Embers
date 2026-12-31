@@ -1,0 +1,5 @@
+{
+  "type": "oritech:foundry",
+  "inputs": ["ingredients"],
+  "result": "results"
+}

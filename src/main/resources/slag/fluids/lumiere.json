@@ -1,0 +1,11 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "item": "galosphere:lumiere_shard" },
+    { "item": "galosphere:lumiere_block" }
+  ],
+  "forms": [
+    { "item": "galosphere:lumiere_shard", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "galosphere:lumiere_block", "amount": 288, "cast": "basin" }
+  ]
+}

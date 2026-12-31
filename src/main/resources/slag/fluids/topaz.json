@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/topaz" },
+    { "tag": "c:storage_blocks/topaz" },
+    { "item": "jewelry:topaz" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:topaz", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

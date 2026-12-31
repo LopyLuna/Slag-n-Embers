@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/tourmaline" },
+    { "tag": "c:storage_blocks/tourmaline" }
+  ],
+  "ores": true
+}

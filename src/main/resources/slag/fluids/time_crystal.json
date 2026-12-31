@@ -1,0 +1,11 @@
+{
+  "type": "gem",
+  "entries": [
+    { "item": "justdirethings:time_crystal" },
+    { "item": "justdirethings:time_crystal_block" }
+  ],
+  "forms": [
+    { "item": "justdirethings:time_crystal", "amount": 72, "cast": "slag:cast/gems" },
+    { "item": "justdirethings:time_crystal_block", "amount": 648, "cast": "basin" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/stormyx" },
+    { "tag": "c:storage_blocks/stormyx" }
+  ],
+  "ores": true
+}

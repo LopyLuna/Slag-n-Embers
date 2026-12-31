@@ -1,0 +1,13 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/inferium" },
+    { "tag": "c:storage_blocks/inferium_ingot" }
+  ],
+  "fluids": [
+    { "fluid": "mysticalagradditions:molten_inferium", "block": 1296 }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/inferium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

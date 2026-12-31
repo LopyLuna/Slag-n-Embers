@@ -1,0 +1,10 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/insanium" },
+    { "tag": "c:storage_blocks/insanium_gemstone" }
+  ],
+  "forms": [
+    { "tag": "c:gems/insanium", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

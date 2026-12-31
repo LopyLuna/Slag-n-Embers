@@ -1,0 +1,10 @@
+{
+  "type": "crystal",
+  "entries": [
+    { "tag": "c:gems/red_quartz" },
+    { "item": "botania:red_quartz_block" }
+  ],
+  "forms": [
+    { "item": "botania:red_quartz_block", "amount": 288, "cast": "basin" }
+  ]
+}

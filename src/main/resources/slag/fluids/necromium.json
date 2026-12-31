@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/necromium" },
+    { "tag": "c:storage_blocks/necromium" }
+  ],
+  "alloy": { "parts": { "debris": 4, "silver": 4 }, "makes": 1, "heat": "blazing" }
+}

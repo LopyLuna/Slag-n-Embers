@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": ["inputs"],
+  "result": "result",
+  "fluids": true,
+  "always": true
+}

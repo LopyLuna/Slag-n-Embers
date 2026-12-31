@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/azure_silver" },
+    { "tag": "c:storage_blocks/azure_silver" }
+  ],
+  "ores": true
+}

@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/crimson_iron" },
+    { "tag": "c:storage_blocks/crimson_iron" }
+  ],
+  "ores": true
+}

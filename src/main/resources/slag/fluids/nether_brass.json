@@ -1,0 +1,12 @@
+{
+  "type": "metal",
+  "entries": [
+    { "item": "architects_palette:nether_brass_ingot" },
+    { "item": "architects_palette:nether_brass_block" }
+  ],
+  "forms": [
+    { "item": "architects_palette:nether_brass_ingot", "amount": 72, "cast": "slag:cast/ingots" },
+    { "item": "architects_palette:nether_brass_nugget", "amount": 8, "cast": "slag:cast/nuggets" },
+    { "item": "architects_palette:nether_brass_block", "amount": 72, "cast": "basin" }
+  ]
+}

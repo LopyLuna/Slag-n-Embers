@@ -41,7 +41,7 @@ public class Traits {
     public final List<Trait> all;
     public final List<Trait> visible;
     public final @Nullable EquipmentSlot equipmentSlot;
-    public final boolean tool, armor, disablesShield, piglinNeutral, silent, gliding;
+    public final boolean tool, armor, disablesShield, piglinNeutral, silent, gliding, unbreakable;
     public final float maxDamage, enchantability, miningSpeed, miningTier, maxStackSize;
     public final int blockCost;
     public final List<MiningEffect> mining;
@@ -71,6 +71,7 @@ public class Traits {
         piglinNeutral = builder.piglinNeutral;
         silent = builder.silent;
         gliding = builder.gliding;
+        unbreakable = builder.unbreakable;
         maxDamage = builder.maxDamage;
         enchantability = builder.enchantability;
         miningSpeed = builder.miningSpeed;
@@ -102,6 +103,7 @@ public class Traits {
         var attributes = ItemAttributeModifiers.builder();
         for (var entry : merged.entrySet()) {
             var key = entry.getKey();
+            if (armor && key.id.equals(Item.BASE_ATTACK_SPEED_ID)) continue;
             var base = tool && (key.id.equals(Item.BASE_ATTACK_DAMAGE_ID) || key.id.equals(Item.BASE_ATTACK_SPEED_ID));
             if (base || entry.getValue() != 0) attributes.add(key.attribute, new AttributeModifier(key.id, entry.getValue() + 0.0, key.operation), key.slot);
         }
@@ -201,7 +203,7 @@ public class Traits {
         }
         if (sums.isEmpty()) return EMPTY;
         var traits = new ArrayList<Trait>();
-        for (var sum : sums.values()) traits.add(sum.trait(size));
+        for (var sum : sums.values()) if (!sum.type.allParts || sum.complete()) traits.add(sum.trait(size));
         traits.sort(ORDER);
         return new Builder(traits).build();
     }
@@ -237,7 +239,8 @@ public class Traits {
     private static class Sum {
         private final TraitType type;
         private final float[] materialAdd, partAdd, multiply;
-        private final boolean[] multiplied;
+        private final boolean[] multiplied, present;
+        private boolean modular;
         private float modularAdd, modularMultiply = 1;
         private @Nullable Boolean materialHidden, partHidden, modularHidden;
 
@@ -247,6 +250,7 @@ public class Traits {
             partAdd = new float[size];
             multiply = new float[size];
             multiplied = new boolean[size];
+            present = new boolean[size];
         }
 
         private void material(int i, TraitEntry entry) {
@@ -259,7 +263,14 @@ public class Traits {
             if (entry.hidden().isPresent()) partHidden = entry.hidden().get();
         }
 
+        private boolean complete() {
+            if (modular) return true;
+            for (var flag : present) if (!flag) return false;
+            return true;
+        }
+
         private void modular(TraitEntry entry) {
+            modular = true;
             var value = entry.value(type);
             if (entry.operation(type) == TraitOperation.MULTIPLY) modularMultiply *= value;
             else modularAdd += value;
@@ -267,6 +278,7 @@ public class Traits {
         }
 
         private void apply(int i, TraitEntry entry, float[] add) {
+            present[i] = true;
             var value = entry.value(type);
             if (entry.operation(type) == TraitOperation.ADD) {
                 add[i] += value;
@@ -298,7 +310,7 @@ public class Traits {
         private final List<Trait> traits;
         private final List<Modifier> modifiers = new ArrayList<>();
         public @Nullable EquipmentSlot equipmentSlot;
-        public boolean tool, disablesShield, piglinNeutral, silent, gliding;
+        public boolean tool, disablesShield, piglinNeutral, silent, gliding, unbreakable;
         public float maxDamage, enchantability, miningSpeed, miningTier, maxStackSize;
         public int blockCost = Integer.MAX_VALUE;
         public final List<MiningEffect> mining = new ArrayList<>();

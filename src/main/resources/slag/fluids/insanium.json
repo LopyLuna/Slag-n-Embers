@@ -1,0 +1,10 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/insanium" },
+    { "tag": "c:storage_blocks/insanium_ingot" }
+  ],
+  "forms": [
+    { "tag": "c:storage_blocks/insanium_ingot", "amount": 648, "cast": "basin" }
+  ]
+}

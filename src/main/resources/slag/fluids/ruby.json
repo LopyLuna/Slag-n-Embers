@@ -1,0 +1,12 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/ruby" },
+    { "tag": "c:storage_blocks/ruby" },
+    { "item": "jewelry:ruby" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "jewelry:ruby", "amount": 72, "cast": "slag:cast/gems" }
+  ]
+}

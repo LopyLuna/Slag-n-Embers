@@ -1,0 +1,11 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/blazegold" },
+    { "item": "justdirethings:blazegold_block" }
+  ],
+  "ores": true,
+  "forms": [
+    { "item": "justdirethings:blazegold_block", "amount": 648, "cast": "basin" }
+  ]
+}

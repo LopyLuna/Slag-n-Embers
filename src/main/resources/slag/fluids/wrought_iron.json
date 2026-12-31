@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/wrought_iron" },
+    { "tag": "c:storage_blocks/wrought_iron" }
+  ]
+}

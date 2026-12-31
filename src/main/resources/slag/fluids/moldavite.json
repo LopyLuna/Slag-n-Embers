@@ -1,0 +1,8 @@
+{
+  "type": "gem",
+  "entries": [
+    { "tag": "c:gems/moldavite" },
+    { "tag": "c:storage_blocks/moldavite" }
+  ],
+  "ores": true
+}

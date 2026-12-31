@@ -1,0 +1,7 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/electrum" },
+    { "tag": "c:storage_blocks/electrum" }
+  ]
+}

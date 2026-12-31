@@ -32,5 +32,11 @@ public class SlagCommonConfigs {
     public static final ModConfigSpec.BooleanValue GENERATED_CREATE = BUILDER.comment("Whether to generate alloying, melting and casting recipes from Create's mixing and compacting recipes")
             .define("GeneratedCreateRecipes", true);
 
+    public static final ModConfigSpec.BooleanValue GENERATED_ALLOYS = BUILDER.comment("Whether to generate alloying recipes from the alloy recipes of other mods, for alloys that don't have an alloying recipe yet")
+            .define("GeneratedAlloyingRecipes", true);
+
+    public static final ModConfigSpec.BooleanValue GENERATED_MATERIALS = BUILDER.comment("Whether to generate tool materials from the gear of other mods and their Silent Gear, Tetra and Tinkers' Construct materials, for molten fluids that don't have a material yet")
+            .define("GeneratedMaterials", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

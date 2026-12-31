@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/magnesium" },
+    { "tag": "c:storage_blocks/magnesium" }
+  ],
+  "ores": true
+}

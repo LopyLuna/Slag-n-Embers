@@ -23,27 +23,27 @@
     },
     {
       "trait": "slag:durability",
-      "value": 352.0
+      "value": 1561.0
     },
     {
       "trait": "slag:mining_tier",
-      "value": 4.0
+      "value": 5.0
     },
     {
       "trait": "slag:mining_speed",
-      "value": 13.0
+      "value": 8.0
     },
     {
       "trait": "slag:enchantability",
-      "value": 26.0
+      "value": 14.0
     },
     {
       "trait": "slag:armor",
-      "value": 6.0
+      "value": 8.0
     },
     {
       "trait": "slag:armor_toughness",
-      "value": 1.0
+      "value": 2.0
     }
   ]
 }

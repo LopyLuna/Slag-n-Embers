@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/signalum" },
+    { "tag": "c:storage_blocks/signalum" }
+  ],
+  "alloy": { "parts": { "copper": 3, "silver": 1, "redstone": 4 }, "makes": 4 }
+}

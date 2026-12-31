@@ -1,0 +1,5 @@
+{
+  "type": "ad_astra:alloying",
+  "inputs": ["ingredients"],
+  "result": "result"
+}

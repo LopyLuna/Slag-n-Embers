@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/quadrillum" },
+    { "tag": "c:storage_blocks/quadrillum" }
+  ],
+  "ores": true
+}

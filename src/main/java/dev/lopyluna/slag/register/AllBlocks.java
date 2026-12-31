@@ -187,66 +187,6 @@ public class AllBlocks {
                 createTag(p, "rod", "amethyst", AllFluids.MOLTEN_AMETHYST, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
                 createTag(p, "rod", "prismarine", AllFluids.MOLTEN_PRISMARINE, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
 
-                createTag(p, "ingot", "aluminium", AllFluids.MOLTEN_ALUMINIUM, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "aluminium", AllFluids.MOLTEN_ALUMINIUM, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "aluminium", AllFluids.MOLTEN_ALUMINIUM, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "aluminium", AllFluids.MOLTEN_ALUMINIUM, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "brass", AllFluids.MOLTEN_BRASS, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "brass", AllFluids.MOLTEN_BRASS, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "brass", AllFluids.MOLTEN_BRASS, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "brass", AllFluids.MOLTEN_BRASS, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "bronze", AllFluids.MOLTEN_BRONZE, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "bronze", AllFluids.MOLTEN_BRONZE, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "bronze", AllFluids.MOLTEN_BRONZE, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "bronze", AllFluids.MOLTEN_BRONZE, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "cast_iron", AllFluids.MOLTEN_CAST_IRON, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "cast_iron", AllFluids.MOLTEN_CAST_IRON, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "cast_iron", AllFluids.MOLTEN_CAST_IRON, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "cast_iron", AllFluids.MOLTEN_CAST_IRON, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "electrum", AllFluids.MOLTEN_ELECTRUM, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "electrum", AllFluids.MOLTEN_ELECTRUM, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "electrum", AllFluids.MOLTEN_ELECTRUM, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "electrum", AllFluids.MOLTEN_ELECTRUM, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "invar", AllFluids.MOLTEN_INVAR, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "invar", AllFluids.MOLTEN_INVAR, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "invar", AllFluids.MOLTEN_INVAR, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "invar", AllFluids.MOLTEN_INVAR, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "lead", AllFluids.MOLTEN_LEAD, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "lead", AllFluids.MOLTEN_LEAD, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "lead", AllFluids.MOLTEN_LEAD, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "lead", AllFluids.MOLTEN_LEAD, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "nickel", AllFluids.MOLTEN_NICKEL, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "nickel", AllFluids.MOLTEN_NICKEL, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "nickel", AllFluids.MOLTEN_NICKEL, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "nickel", AllFluids.MOLTEN_NICKEL, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "osmium", AllFluids.MOLTEN_OSMIUM, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "osmium", AllFluids.MOLTEN_OSMIUM, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "osmium", AllFluids.MOLTEN_OSMIUM, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "osmium", AllFluids.MOLTEN_OSMIUM, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "platinum", AllFluids.MOLTEN_PLATINUM, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "platinum", AllFluids.MOLTEN_PLATINUM, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "platinum", AllFluids.MOLTEN_PLATINUM, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "platinum", AllFluids.MOLTEN_PLATINUM, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "silver", AllFluids.MOLTEN_SILVER, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "silver", AllFluids.MOLTEN_SILVER, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "silver", AllFluids.MOLTEN_SILVER, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "silver", AllFluids.MOLTEN_SILVER, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "steel", AllFluids.MOLTEN_STEEL, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "steel", AllFluids.MOLTEN_STEEL, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "steel", AllFluids.MOLTEN_STEEL, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "steel", AllFluids.MOLTEN_STEEL, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "tin", AllFluids.MOLTEN_TIN, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "tin", AllFluids.MOLTEN_TIN, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "tin", AllFluids.MOLTEN_TIN, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "tin", AllFluids.MOLTEN_TIN, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "tungsten", AllFluids.MOLTEN_TUNGSTEN, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "tungsten", AllFluids.MOLTEN_TUNGSTEN, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "tungsten", AllFluids.MOLTEN_TUNGSTEN, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "tungsten", AllFluids.MOLTEN_TUNGSTEN, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
-                createTag(p, "ingot", "zinc", AllFluids.MOLTEN_ZINC, MelterBE.INGOT_SIZE, AllTags.CAST_INGOTS);
-                createTag(p, "nugget", "zinc", AllFluids.MOLTEN_ZINC, MelterBE.NUGGET_SIZE, AllTags.CAST_NUGGETS);
-                createTag(p, "dust", "zinc", AllFluids.MOLTEN_ZINC, MelterBE.INGOT_SIZE, AllTags.CAST_DUSTS);
-                createTag(p, "rod", "zinc", AllFluids.MOLTEN_ZINC, MelterBE.INGOT_SIZE / 2, AllTags.CAST_RODS);
 
                 TableCastingRecipeBuilder.create(Items.IRON_BARS, AllFluids.MOLTEN_IRON.getSource(), MelterBE.INGOT_SIZE * 3 / 8)
                         .unlockedBy("has_iron", has(AllTags.itemC("ingots/iron"))).save(p, SlagEmbers.loc("casting/table/iron_bars"));
@@ -316,12 +256,6 @@ public class AllBlocks {
                 .unlockedBy("has_" + key, has(result)).save(p.withConditions(AllTags.present(result)), SlagEmbers.loc("casting/table/" + type + "_" + key));
     }
 
-    public static void createTagBlock(RegistrateRecipeProvider p, String type, FluidEntry<?> fluid) {
-        var result = AllTags.itemC("storage_blocks/" + type);
-        BasinCastingRecipeBuilder.create(result, 1, fluid.getSource(), MelterBE.BLOCK_SIZE)
-                .unlockedBy("has_block", has(result)).save(p.withConditions(AllTags.present(result)), SlagEmbers.loc("casting/basin/" + type + "_block"));
-    }
-
     public static void create(RegistrateRecipeProvider p, String key, String type, Item result, FluidEntry<?> fluid, int mb, TagKey<Item> castType) {
         create(p, key, type, result, fluid.getSource(), mb, castType);
     }
@@ -371,21 +305,6 @@ public class AllBlocks {
                 soak(p, Items.DEEPSLATE, Ingredient.of(Items.COBBLED_DEEPSLATE), Fluids.LAVA, 50, "deepslate");
                 soak(p, Items.GLASS, Ingredient.of(ItemTags.SAND), Fluids.LAVA, 50, "glass");
 
-                createTagBlock(p, "aluminium", AllFluids.MOLTEN_ALUMINIUM);
-                createTagBlock(p, "brass", AllFluids.MOLTEN_BRASS);
-                createTagBlock(p, "bronze", AllFluids.MOLTEN_BRONZE);
-                createTagBlock(p, "cast_iron", AllFluids.MOLTEN_CAST_IRON);
-                createTagBlock(p, "electrum", AllFluids.MOLTEN_ELECTRUM);
-                createTagBlock(p, "invar", AllFluids.MOLTEN_INVAR);
-                createTagBlock(p, "lead", AllFluids.MOLTEN_LEAD);
-                createTagBlock(p, "nickel", AllFluids.MOLTEN_NICKEL);
-                createTagBlock(p, "osmium", AllFluids.MOLTEN_OSMIUM);
-                createTagBlock(p, "platinum", AllFluids.MOLTEN_PLATINUM);
-                createTagBlock(p, "silver", AllFluids.MOLTEN_SILVER);
-                createTagBlock(p, "steel", AllFluids.MOLTEN_STEEL);
-                createTagBlock(p, "tin", AllFluids.MOLTEN_TIN);
-                createTagBlock(p, "tungsten", AllFluids.MOLTEN_TUNGSTEN);
-                createTagBlock(p, "zinc", AllFluids.MOLTEN_ZINC);
             })
             .addLayer(() -> RenderType::cutoutMipped)
             .item()
@@ -475,21 +394,6 @@ public class AllBlocks {
                 formMeltable(p, "prismarine", AllFluids.MOLTEN_PRISMARINE.getSource());
                 formMeltable(p, "rose_quartz", AllFluids.MOLTEN_ROSE_QUARTZ.getSource());
 
-                compatMeltable(p, "aluminium", AllFluids.MOLTEN_ALUMINIUM.getSource(), true);
-                compatMeltable(p, "brass", AllFluids.MOLTEN_BRASS.getSource(), false);
-                compatMeltable(p, "bronze", AllFluids.MOLTEN_BRONZE.getSource(), false);
-                compatMeltable(p, "cast_iron", AllFluids.MOLTEN_CAST_IRON.getSource(), false);
-                compatMeltable(p, "electrum", AllFluids.MOLTEN_ELECTRUM.getSource(), false);
-                compatMeltable(p, "invar", AllFluids.MOLTEN_INVAR.getSource(), false);
-                compatMeltable(p, "lead", AllFluids.MOLTEN_LEAD.getSource(), true);
-                compatMeltable(p, "nickel", AllFluids.MOLTEN_NICKEL.getSource(), true);
-                compatMeltable(p, "osmium", AllFluids.MOLTEN_OSMIUM.getSource(), true);
-                compatMeltable(p, "platinum", AllFluids.MOLTEN_PLATINUM.getSource(), true);
-                compatMeltable(p, "silver", AllFluids.MOLTEN_SILVER.getSource(), true);
-                compatMeltable(p, "steel", AllFluids.MOLTEN_STEEL.getSource(), false);
-                compatMeltable(p, "tin", AllFluids.MOLTEN_TIN.getSource(), true);
-                compatMeltable(p, "tungsten", AllFluids.MOLTEN_TUNGSTEN.getSource(), true);
-                compatMeltable(p, "zinc", AllFluids.MOLTEN_ZINC.getSource(), true);
 
                 MeltingRecipeBuilder.create(AllFluids.MOLTEN_OBSIDIAN.getSource(), MelterBE.BLOCK_SIZE, Tags.Items.OBSIDIANS)
                         .unlockedBy("has_meltable_obsidian", has(Tags.Items.OBSIDIANS))

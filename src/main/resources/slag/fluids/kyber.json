@@ -1,0 +1,8 @@
+{
+  "type": "metal",
+  "entries": [
+    { "tag": "c:ingots/kyber" },
+    { "tag": "c:storage_blocks/kyber" }
+  ],
+  "ores": true
+}
